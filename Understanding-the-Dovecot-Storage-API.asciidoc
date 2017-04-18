@@ -1,0 +1,32 @@
+= Mail Namespace
+
+https://wiki.dovecot.org/Design/Storage/MailNamespace
+
+= Mail Storage
+
+https://wiki.dovecot.org/Design/Storage/MailStorage
+
+= Mailbox List
+
+https://wiki.dovecot.org/Design/Storage/MailboxList
+
+= Mailbox
+
+https://wiki.dovecot.org/Design/Storage/Mailbox
+
+== Mailbox Saving
+
+https://wiki.dovecot.org/Design/Storage/Mailbox/Save
+
+== Mailbox Synchronization
+
+https://wiki.dovecot.org/Design/Storage/Mailbox/Sync
+
+== Mailbox Transactions
+
+https://wiki.dovecot.org/Design/Storage/Mailbox/Transaction
+
+= Mail
+
+https://wiki.dovecot.org/Design/Storage/Mail
+
