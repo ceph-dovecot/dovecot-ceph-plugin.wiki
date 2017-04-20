@@ -2,16 +2,16 @@ We enriched the code of the storage api with debug output. So we get log files a
 
 == Deliver one mail to inbox
 ==== command: dovecot-lda -f <address> --d <username> -p <path>
-==== log file: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda.log
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda.log
 
 == Get information of inbox
 ==== command: curl --url "imap://..." --user "<user>:<password>" --request "EXAMINE INBOX"
-==== log file: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_examine_inbox.log
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_examine_inbox.log
 
 == Read a single mail
 ==== command: curl --url "imap://.../INBOX;UID=<uid>" --user "<user>:<password>"
-==== log file: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg.log
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg.log
 
 == Read only header of a single mail
 ==== command: curl --url "imap://.../INBOX;UID=<uid>;SECTION=HEADER.FIELDS%20(DATE%20FROM%20TO%20SUBJECT)" --user "<user>:<password>"
-==== log file: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_only_header.log
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_only_header.log
