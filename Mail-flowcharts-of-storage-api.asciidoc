@@ -4,6 +4,11 @@ We enriched the code of the storage api with debug output. So we get log files a
 ==== command: dovecot-lda -f <address> --d <username> -p <path>
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda.log
 
+== Deliver one mail to inbox (list layout INDEX instead of FS)
+==== 10-mail.conf: mailbox_list_index = yes
+==== command: dovecot-lda -f <address> --d <username> -p <path>
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index.log
+
 == Get information of inbox
 ==== command: curl --url "imap://..." --user "<user>:<password>" --request "EXAMINE INBOX"
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_examine_inbox.log
