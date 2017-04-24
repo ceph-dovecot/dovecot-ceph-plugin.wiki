@@ -54,9 +54,13 @@ https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_exam
 
 == Read a single mail
 ==== command: curl --url "imap://.../INBOX;UID=<uid>" --user "<user>:<password>"
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg.log[dovecot_read_msg.log] +
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg.log[dovecot_read_msg.log]
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_short.log[dovecot_read_msg_short.log]
 
 == Read only header of a single mail
 ==== command: curl --url "imap://.../INBOX;UID=<uid>;SECTION=HEADER.FIELDS%20(DATE%20FROM%20TO%20SUBJECT)" --user "<user>:<password>"
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_only_header.log[dovecot_read_msg_only_header.log]
+
+== Delete a mail
+==== command: curl --url "imap://.../INBOX" --user "<user>:<password>" -X "STORE <uid> +Flags \Deleted"
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-delete-mail.log[dovecot-delete-mail.log]
