@@ -44,6 +44,10 @@ https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda_
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index.log[dovecot-lda-index.log] +
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index_short.log[dovecot-lda-index_short.log]
 
+== Deliver big (16MB) mail to inbox
+==== command: dovecot-lda -f <address> --d <username> -p <path>
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-very-big.log[dovecot-very-big.log]
+
 == Get information of inbox
 ==== command: curl --url "imap://..." --user "<user>:<password>" --request "EXAMINE INBOX"
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_examine_inbox.log[dovecot_examine_inbox.log]
