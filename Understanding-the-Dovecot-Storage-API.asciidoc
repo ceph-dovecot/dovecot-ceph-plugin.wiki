@@ -64,3 +64,7 @@ https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read
 == Delete a mail
 ==== command: curl --url "imap://.../INBOX" --user "<user>:<password>" -X "STORE <uid> +Flags \Deleted"
 https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-delete-mail.log[dovecot-delete-mail.log]
+
+== Copy two mails from INBOX to another folder
+==== command: The action was performed in Thunderbird. The messages have been moved from the INBOX to another folder per drag & drop. 
+https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-append.log[dovecot-append.log]
