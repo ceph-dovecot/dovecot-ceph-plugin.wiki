@@ -31,40 +31,46 @@ https://wiki.dovecot.org/Design/Storage/Mailbox/Transaction
 https://wiki.dovecot.org/Design/Storage/Mail
 
 = Debug logging of Dovecot Storage API
-We enriched the code of the storage api with debug output. So we get log files as flowcharts of some mail actions.
+We enriched the code of the storage api (rados and rbox) with debug output. So we get log files as flowcharts of some mail actions.
 
 == Deliver one mail to inbox
 ==== command: dovecot-lda -f <address> --d <username> -p <path>
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda.log[dovecot-lda.log] +
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda_short.log[dovecot-lda_short.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda.log[dovecot-lda.log] + 
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda_short.log[dovecot-lda_short.log] + 
+rbox: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/rbox_lda_tmail.log[rbox_lda_tmail.log]
 
 == Deliver one mail to inbox (list layout INDEX instead of FS)
 ==== 10-mail.conf: https://wiki.dovecot.org/PerformanceTuning?highlight=%28mailbox_list_index%29[mailbox_list_index] = yes 
 ==== command: dovecot-lda -f <address> --d <username> -p <path>
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index.log[dovecot-lda-index.log] +
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index_short.log[dovecot-lda-index_short.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index.log[dovecot-lda-index.log] + 
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-lda-index_short.log[dovecot-lda-index_short.log]
 
 == Deliver big (16MB) mail to inbox
 ==== command: dovecot-lda -f <address> --d <username> -p <path>
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-very-big.log[dovecot-very-big.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-very-big.log[dovecot-very-big.log] + 
+rbox: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/rbox_lda_very_big.log[rbox_lda_very_big.log]
 
 == Get information of inbox
 ==== command: curl --url "imap://..." --user "<user>:<password>" --request "EXAMINE INBOX"
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_examine_inbox.log[dovecot_examine_inbox.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_examine_inbox.log[dovecot_examine_inbox.log] + 
+rbox: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/rbox_examine_inbox.log[rbox_examine_inbox.log]
 
 == Read a single mail
 ==== command: curl --url "imap://.../INBOX;UID=<uid>" --user "<user>:<password>"
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg.log[dovecot_read_msg.log]
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_short.log[dovecot_read_msg_short.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg.log[dovecot_read_msg.log] + 
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_short.log[dovecot_read_msg_short.log] + 
+rbox: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/rbox_curl_uid_8.log[rbox_curl_uid_8.log]
 
 == Read only header of a single mail
 ==== command: curl --url "imap://.../INBOX;UID=<uid>;SECTION=HEADER.FIELDS%20(DATE%20FROM%20TO%20SUBJECT)" --user "<user>:<password>"
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_only_header.log[dovecot_read_msg_only_header.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot_read_msg_only_header.log[dovecot_read_msg_only_header.log]
 
 == Delete a mail
 ==== command: curl --url "imap://.../INBOX" --user "<user>:<password>" -X "STORE <uid> +Flags \Deleted"
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-delete-mail.log[dovecot-delete-mail.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-delete-mail.log[dovecot-delete-mail.log] + 
+rbox: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/rbox_delete_uid_6.log[rbox_delete_uid_6.log]
 
 == Copy two mails from INBOX to another folder
 ==== command: The action was performed in Thunderbird. The messages have been moved from the INBOX to another folder per drag & drop. 
-https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-append.log[dovecot-append.log]
+rados: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/dovecot-append.log?raw=true[dovecot-append.log] + 
+rbox: https://github.com/tallence/dovecot-ceph-plugin/blob/master/doc/log/rbox_move_two_mails.log?raw=true[rbox_move_two_mails.log]
