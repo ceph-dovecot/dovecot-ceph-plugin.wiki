@@ -8,6 +8,7 @@ Afterwards, it tries to read the Mailbox GUID from the index file to determine t
 
 The restore process works in the following way.
 
-*  The tool searches for all Rados objects matching xattr M = Mailbox guid in user namespace (in case no guid is available, it uses B = Mailbox name) Found mail objects are added to the newly created index file.
+*  The tool searches for all Rados objects matching xattr M = Mailbox guid in user namespace (in case no GUID is available, it uses B = Mailbox name) 
+* Found mail objects are added to the newly created index file.
 * The tool tries to find a matching mail record in cache or backup index file (seq, uid), to complete the newly created index entry.
 * The resulting index will only include mails which have a corresponding rados mail object.
