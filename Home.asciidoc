@@ -42,9 +42,20 @@ it fails, it will create a default configuration.
 
 == Ceph configuration ==
 
+Per default, users e-mail are saved under the namespace username/*. For public e-mails which do not have a owner,
+the namespace public is used. This default leads to a problem, when you allow to rename a username. To solve this
+it is possible to generate a global unique identifier (guid) for the namespace and create a user 
+mapping object which stores the user - guid association. Currently this is a setting which can only be changed
+before you start storing e-mails. This means, if you already have e-mails stored with rbox_generate_namespace=false and change this value to true, the old emails are no longer accessible! The configuration is saved as a json object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb tool.
+
  rbox_generate_namespace = false
 
+You can specify the namespace where the configuration (user namespace config) will be saved.
+
  rbox_namespac_cfg_ns = rbox_ns_cfg
+
+If generated_namespace is active, a new ceph object for each user will be created, holding the namespace information.
+The name of this object will be <username><rbox_ns_suffix>. 
 
  rbox_ns_suffix = _namespace 
 
