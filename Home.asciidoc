@@ -1,7 +1,32 @@
 Welcome to the dovecot-ceph-plugin wiki!
 
 = Dovecot-Ceph-Plugin Configuration =
- -comming soon-
+
+The plugin configuration is split up into dovecot and ceph configuration.
+The dovecot configuration can be changed in 90-plugin.conf. 
+There are defaults for all settings.
+
+== Dovecot 90-plugin.conf ==
+
+ rbox_cluster_name = ceph
+
+ rbox_pool_name = mail_storage
+
+ rbox_update_imutable = false
+
+ rbox_mutable_metadata =
+
+ rbox_immutable_metadata = B
+
+ rbox_config_obj_name=rbox_cfg
+
+== Ceph configuration ==
+
+ rbox_generate_namespace = false
+
+ rbox_namespac_cfg_ns = rbox_ns_cfg
+
+ rbox_ns_suffix = _namespace 
 
 
 = RMB command line tool =
