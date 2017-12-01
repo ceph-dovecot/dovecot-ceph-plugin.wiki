@@ -7,16 +7,36 @@ The dovecot configuration can be changed in 90-plugin.conf.
 There are defaults for all settings.
 
 == Dovecot 90-plugin.conf ==
-
+ 
+When running Ceph with default settings, the default cluster name is ceph, 
+ which means you would save your Ceph configuration file with the file name 
+ ceph.conf in the /etc/ceph/ default directory. When you are running several 
+clusters you may need to change this value.
+ 
  rbox_cluster_name = ceph
+
+The following setting defines the storage pool used to store the emails. The default
+is mail_storage. 
 
  rbox_pool_name = mail_storage
 
- rbox_update_imutable = false
+It may makes sense to update immutable attributes, to keep track of changes. You can set 
+the following setting to true to enable this feature.
 
- rbox_mutable_metadata =
+ rbox_update_immutable = false
+
+You can define which metadata attributes should be saved as ceph XATTR. See dovecot doku for metadata details.
+
+ rbox_mutable_metadata = MGPORZVBUI
+
+Currently the only immutable metadata attribute which can be updated, is the original mailbox 'B' metadata attribute
+to keep track of the mailbox name of a mail. This information may be helpfull when rebuilding a lost index.
 
  rbox_immutable_metadata = B
+
+You can specify which dovecot-ceph configuration should be used by the dovecot-ceph-plugin. 
+The plugin will try to read the plugin ceph configuration from a ceph object with this oid. If
+it fails, it will create a default configuration.
 
  rbox_config_obj_name=rbox_cfg
 
