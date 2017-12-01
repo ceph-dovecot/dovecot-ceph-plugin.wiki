@@ -1,5 +1,9 @@
 Welcome to the dovecot-ceph-plugin wiki!
 
+= Dovecot-Ceph-Plugin Configuration =
+ -comming soon-
+
+
 = RMB command line tool =
 
 The plugin provides a command line tool which will be installed to %dovecot_home%/bin/rmb.
