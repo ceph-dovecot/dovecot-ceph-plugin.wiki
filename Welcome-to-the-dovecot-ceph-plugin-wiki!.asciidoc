@@ -65,16 +65,16 @@ The tool gives you access to the ceph mail storage.
 
 List users mailboxes:
 
-  rmb -N <username> ls mb
+  rmb -N <username> ls mb [-obj <rbox_cfg>]
 
 Example:
 
    List mailboxes of user t
-   rmb -N t ls mb
+   rmb -N t ls mb 
 
 List all user's e-mail:
 
- rmb [-p <mail_storage>] -N <username> ls - sort uid|recv_date|save_date|phy_size
+ rmb [-p <mail_storage>] -N <username> ls - sort uid|recv_date|save_date|phy_size [-obj <rbox_cfg>]
 
 Example:
 
@@ -88,11 +88,11 @@ Search for e-mails:
 Example:
 
    Search e-mails received after 2017-11-22 13:40
-   rmb [-p mail_storage] -N ls R>"2017-11-22 13:40"
+   rmb [-p mail_storage] -N ls R>"2017-11-22 13:40" [-obj <rbox_cfg>]
 
 By replacing ls with get, it is possible to download e-mails to disk:
 
- rmb [-p <mail_storage>] -N <username> get - -O <dir>
+ rmb [-p <mail_storage>] -N <username> get - -O <dir> [-obj <rbox_cfg>]
 
 Example:
 
@@ -101,7 +101,7 @@ Example:
 
 Update e-mail metadata:
 
- rmb [-p <mail_storage>] -N <username> set <oid> <Metadata> <value>
+ rmb [-p <mail_storage>] -N <username> set <oid> <Metadata> <value> [-obj <rbox_cfg>]
 
 Example:
 
@@ -112,7 +112,7 @@ Changing dovecot-ceph configuration:
 
 Create new default configuration: 
 
- rmb -cfg -C [-obj <rbox_cfg>]
+ rmb -cfg -C [-obj <rbox_cfg>] 
 
 Example:
 
