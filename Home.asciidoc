@@ -28,6 +28,7 @@ Search for mails:
  rmb [-p <mail_storage>] -N <username> ls Metadata >|<|= value
 
 Example:
+
    search mails receveid after 2017-11-22 13:40
    rmb [-p mail_storage] -N ls R>"2017-11-22 13:40"
 
@@ -38,7 +39,6 @@ By replacing ls with get, it is possible to download e-mails to disk:
 Example:
 
    Download mail with UID 1 to ~/rmb
-
    rmb -N t get U=1
 
 Update mail metadata:
@@ -67,6 +67,7 @@ Show current dovecot-ceph configuration:
 
 Example:
 
+  print configuration
   rmb -cfg ls -
 
 Update dovecot-ceph configuration:
