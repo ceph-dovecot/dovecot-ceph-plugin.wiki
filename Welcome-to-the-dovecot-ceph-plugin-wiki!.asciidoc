@@ -1,5 +1,3 @@
-Welcome to the dovecot-ceph-plugin wiki!
-
 = Dovecot-Ceph-Plugin Configuration =
 
 The plugin configuration is split up into dovecot and ceph configuration.
