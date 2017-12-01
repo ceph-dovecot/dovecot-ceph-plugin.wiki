@@ -142,7 +142,17 @@ Example:
 WARNING: changing values in the dovecot-ceph configuration should be done, before
          storing emails in ceph. If it is done afterwards there will be problems 
          accessing old mails.
-  
+
+Getting help
+
+Accessing the man page
+
+  man rmb
+
+Print usage information
+
+  rmb --help
+
 = Restore Index =
 
 To restore an rbox index, dovecot tool doveadm force-resync -u user <MAILBOX_NAME> can be used. 
