@@ -1,0 +1,1 @@
+* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin[RADOS Storage Plugin]
