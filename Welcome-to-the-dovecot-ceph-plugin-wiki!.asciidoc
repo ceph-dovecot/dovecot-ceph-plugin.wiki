@@ -67,7 +67,7 @@ For mails which are stored in a public folder, the configured public namespace w
 The plugin provides a command line tool which will be installed to %dovecot_home%/bin/rmb.
 The tool gives you access to the ceph mail storage.
 
-List users mailboxes:
+== List users mailboxes
 
   rmb -N <username> ls mb [-obj <rbox_cfg>]
 
@@ -76,7 +76,7 @@ Example:
    List mailboxes of user t
    rmb -N t ls mb 
 
-List all user's e-mail:
+== List all user's e-mail
 
  rmb [-p <mail_storage>] -N <username> ls - sort uid|recv_date|save_date|phy_size [-obj <rbox_cfg>]
 
@@ -85,7 +85,7 @@ Example:
    Print all e-mails to screen sorted asc by uid
    rmb -N t ls - sort uid
 
-Search for e-mails:
+== Search for e-mails
 
  rmb [-p <mail_storage>] -N <username> ls Metadata >|<|= value
 
@@ -93,6 +93,8 @@ Example:
 
    Search e-mails received after 2017-11-22 13:40
    rmb [-p mail_storage] -N ls R>"2017-11-22 13:40" [-obj <rbox_cfg>]
+
+== Download e-mails
 
 It is possible to download user e-mails to disk, by replacing ls with get:
 
@@ -103,7 +105,7 @@ Example:
    Download e-mail with UID 1 to ~/rmb
    rmb -N t get U=1
 
-Update e-mail metadata:
+== Update e-mail metadata
 
  rmb [-p <mail_storage>] -N <username> set <oid> <Metadata> <value> [-obj <rbox_cfg>]
 
@@ -112,9 +114,9 @@ Example:
     Set UID of e-mail object 00109203d4d61f5a0c7600009c60bf7 to 1
     rmb -N t set 00109203d4d61f5a0c7600009c60bf7 U 1
 
-Changing dovecot-ceph configuration:
+== Changing dovecot-ceph configuration
 
-Create new default configuration: 
+=== Create new default configuration
 
  rmb -cfg -C [-obj <rbox_cfg>] 
 
@@ -123,7 +125,7 @@ Example:
   Create new default configuration with the default name rbox_cfg
   rmb -cfg -C 
 
-Show current dovecot-ceph configuration:
+=== Show current dovecot-ceph configuration
 
  rmb -cfg ls - [-obj <rbox_cfg>]
 
@@ -132,7 +134,7 @@ Example:
   Print configuration
   rmb -cfg ls -
 
-Update dovecot-ceph configuration:
+=== Update dovecot-ceph configuration
 
  rmb -cfg [-obj <rbox_cfg>] <key>=<value> --yes-i-really-really-mean-it
 
@@ -144,13 +146,13 @@ Example:
 WARNING: changing values in the dovecot-ceph configuration should be done before
          storing e-mails in ceph.Otherwise there will be problems accessing old mails.
 
-Getting help
+== Getting help
 
 Accessing the man page
 
   man rmb
 
-Print usage information
+== Print usage information
 
   rmb --help
 
