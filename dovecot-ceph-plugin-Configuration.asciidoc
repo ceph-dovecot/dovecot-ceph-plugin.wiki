@@ -1,5 +1,3 @@
-= Dovecot-Ceph-Plugin Configuration =
-
 The plugin configuration is split up into dovecot and ceph configuration.
 The dovecot configuration can be changed in 90-plugin.conf. 
 There are defaults for all settings.
