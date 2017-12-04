@@ -1,5 +1,48 @@
-= The Hybrid Storage Model
+== The Hybrid Storage Model
 
 The mails are saved directly as RADOS objects. All other data are stored as before in the file system. This applies in particular to the data of the lib-index of Dovecot. We assume the file system is designed as shared storage based on CephFS.
 
 Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxFormat/Cydir[Cydir] we developed a hybrid storage as Dovecot plugin. The hybrid storage directly uses the librados for storing mails in Ceph objects. The mail objects are immutable and get stored in one RADOS object. Immutable metadata is stored in omap KV and xattr. The index data is completely managed by Dvovecot's lib-index and ends up in CephFS volumes.
+
+Because of the way MUAs access mails, it may be necessary to provide a local cache for mails objects. The cache can be located in the main memory or on local (SSD) storage. However, this optimization is optional and will be implemented only if necessary.
+
+The mail objects and CephFS should be placed in different RADOS pools. The mail objects are immutable and require a lot of storage. They would benefit a lot from http://docs.ceph.com/doc/master/architecture/#erasure-coding[erasure coded pools]. The index data required a lot of writing and are placed on an SSD based CephFS pool.
+
+== Mail Object Format
+
+A mail is immutable regarding its RFC5322 content and some attributes know at the time of saving. The RFC5322 content is written as RADOS object data without any modifications. The immutable attributes Dovecot is using, are stored as RADOS xattr. Their values are stored in string representation. Right now, the following attributes are stored with the objects
+
+* rbox format version = "I", currently "0.1"
+* GUID = "G", UUID as hex string
+* Received Date = "R", long stored as string
+* Save Date= "S", long stored as string
+* POP3 UIDL = "P", string
+* POP3 Order = "O", unsigned int stored as string
+* Mailbox GUID = "M", Mailbox GUID as hex string
+* Physical Size = "Z", mails physical size
+* Virtual Size = "V", mails's virtual size
+* Mail UID = "U", uint32_t mail uid
+* From Envelope = "A", The From Envelope
+* Keywords = "K", The Keywords
+* Flags	="F", Mail flags
+
+All writable attributes like flags or keywords are stored in Dovecot index files only.
+
+The mail objects are addressed using a UUID in hex as OID for each mail. This OID is stored in the Dovecot index data as an extension record. The extension record is compatible to the obox format and can be inspected using `doveadm dump <path-to-mailbox>`:
+
+----
+RECORD: seq=1, uid=568, flags=0x19 (Seen Answered Draft)
+ - ext 0 keywords  :            (1000)
+ - ext 1 modseq    :       4056 (d80f000000000000)
+ - ext 4 cache     :        692 (b4020000)
+ - ext 5 obox      :            (8eed840764b05359f12718004d2485ee8ded840764b05359f12718004d2485ee)
+                   : guid = 8eed840764b05359f12718004d2485ee
+                   : oid  = 8ded840764b05359f12718004d2485ee
+ - ext 6 vsize     :       2214 (a6080000)
+                   : vsize         = 2765958940838
+                   : highest_uid   = 121556224
+                   : message_count = 1404118538
+----
+
+If the index data for a mailbox gets lost, there is currently no way to reconstruct the mailbox from the RADOS objects. We use a RADOS namespace per user to make object iteration for a recovery possible.
+
