@@ -57,6 +57,10 @@ The name of this object will be <username><rbox_ns_suffix>.
 
  rbox_ns_suffix = _namespace 
 
+For mails which are stored in a public folder, the configured public namespace will be used.
+
+ public_namespace = public
+
 
 = RMB command line tool =
 
