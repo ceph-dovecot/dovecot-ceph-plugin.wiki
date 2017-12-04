@@ -23,7 +23,7 @@ the following setting to true to enable this feature.
 
  rbox_update_immutable = false
 
-You can define which metadata attributes should be saved as ceph XATTR. See dovecot doku for metadata details.
+You can define which metadata attributes should be saved as ceph XATTR. See dovecot-plugin readme for metadata details.
 
  rbox_mutable_metadata = MGPORZVBUI
 
