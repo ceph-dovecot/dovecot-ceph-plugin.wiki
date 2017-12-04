@@ -18,7 +18,7 @@ is mail_storage.
 
  rbox_pool_name = mail_storage
 
-It may makes sense to update immutable attributes, to keep track of changes. You can set 
+It may makes sense to update immutable attributes to keep track of changes. You can set 
 the following setting to true to enable this feature.
 
  rbox_update_immutable = false
@@ -27,8 +27,8 @@ You can define which metadata attributes should be saved as ceph XATTR. See dove
 
  rbox_mutable_metadata = MGPORZVBUI
 
-Currently the only immutable metadata attribute which can be updated, is the original mailbox 'B' metadata attribute
-to keep track of the mailbox name of a mail. This information may be helpfull when rebuilding a lost index.
+Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute
+to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index.
 
  rbox_immutable_metadata = B
 
@@ -40,11 +40,11 @@ it fails, it will create a default configuration.
 
 == Ceph configuration ==
 
-Per default, users e-mail are saved under the namespace username/*. For public e-mails which do not have a owner,
-the namespace public is used. This default leads to a problem, when you allow to rename a username. To solve this
+Per default, user e-mails are saved under the namespace username/*. For public e-mails which do not have a owner,
+the namespace public is used. This default leads to a problem, when you allow to rename a username. To solve this,
 it is possible to generate a global unique identifier (guid) for the namespace and create a user 
-mapping object which stores the user - guid association. Currently this is a setting which can only be changed
-before you start storing e-mails. This means, if you already have e-mails stored with rbox_generate_namespace=false and change this value to true, the old emails are no longer accessible! The configuration is saved as a json object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb tool.
+mapping object which stores the user - guid association. Currently this, is a setting which can only be changed
+before you start storing e-mails. This means, if you already have e-mails stored with rbox_generate_namespace=false and change this value to true, the old e-mails are no longer accessible! The configuration is saved as a json object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb tool.
 
  rbox_generate_namespace = false
 
@@ -94,7 +94,7 @@ Example:
    Search e-mails received after 2017-11-22 13:40
    rmb [-p mail_storage] -N ls R>"2017-11-22 13:40" [-obj <rbox_cfg>]
 
-By replacing ls with get, it is possible to download e-mails to disk:
+It is possible to download user e-mails to disk, by replacing ls with get:
 
  rmb [-p <mail_storage>] -N <username> get - -O <dir> [-obj <rbox_cfg>]
 
@@ -141,9 +141,8 @@ Example:
    Set the value of generated_namespaces to true
    rmb -cfg generated_namespaces=true --yes-i-really-really-mean-it
 
-WARNING: changing values in the dovecot-ceph configuration should be done, before
-         storing e-mails in ceph. If it is done afterwards there will be problems 
-         accessing old mails.
+WARNING: changing values in the dovecot-ceph configuration should be done before
+         storing e-mails in ceph.Otherwise there will be problems accessing old mails.
 
 Getting help
 
@@ -157,7 +156,7 @@ Print usage information
 
 = Restore Index =
 
-To restore an rbox index, dovecot tool doveadm force-resync -u user <MAILBOX_NAME> can be used. 
+To restore a rbox index, dovecot tool doveadm force-resync -u user <MAILBOX_NAME> can be used. 
 The tool first makes a backup of the current index file if it exists.
 Afterwards, it tries to read the Mailbox GUID from the index file to determine the mailbox unique identifier. If GUID cannot be found, the mailbox name given in doveadm command line argument will be used.
 
@@ -165,5 +164,5 @@ The restore process works in the following way.
 
 *  The tool searches for all Rados objects matching xattr M = Mailbox guid in user namespace (in case no GUID is available, it uses B = Mailbox name) 
 * Found mail objects are added to the newly created index file.
-* The tool tries to find a matching mail record in cache or backup index file (seq, uid), to complete the newly created index entry.
+* The tool tries to find a matching mail record in cache or backup index file (seq, uid) to complete the newly created index entry.
 * The resulting index will only include mails which have a corresponding rados mail object.
