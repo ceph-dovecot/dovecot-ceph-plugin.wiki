@@ -119,7 +119,7 @@ When running Ceph with default settings, the default cluster name is _ceph_, whi
 
  rbox_cluster_name = ceph
 
-If you do not specify a rados user name, the plugin will use client.admin as the default user name.
+If you do not specify a rados user name, the plugin will use client.admin as the default user name. You can change the username with the rados_user_name option.
 
  rados_user_name = client.admin
 
