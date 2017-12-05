@@ -195,6 +195,19 @@ Currently, the only immutable metadata attribute which can be updated is the ori
 
 The possible values for rbox_mail_attributes and rbox_updateable_attributes can be found under Mail Object Format. For rbox_updateable_attributes currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
+==== Default configuration
+----
+ {
+   "generated_namespace": "false",
+   "ns_cfg": "rbox_ns_cfg",
+   "ns_suffix": "_namespace",
+   "public_namespace": "public",
+   "rbox_mail_attributes": "MGPORZVBUIK",
+   "rbox_updateable_attributes": "B",
+   "rbox_update_attributes": "false"
+ }
+----
+
 ==== Shared and Public Folders
 
 To configure shared folder access the acl plugin needs to be activated in the dovecot configuration as usual.
