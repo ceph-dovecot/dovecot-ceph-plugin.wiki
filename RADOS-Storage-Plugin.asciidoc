@@ -184,6 +184,20 @@ For mails which are stored in a public folder, the configured public namespace w
 
  public_namespace = public
 
+==== Metadata usage
+
+It may makes sense to update immutable attributes to keep track of changes. You can set the following setting to true to enable this feature.
+
+ rbox_update_attributes = false
+
+You can define which metadata attributes should be saved as ceph XATTR. See dovecot-plugin readme for metadata details.
+
+ rbox_mail_attributes = MGPORZVBUI
+
+Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index.
+
+ rbox_updateable_attributes = B
+
 ==== Shared and Public Folders
 
 To configure shared folder access the acl plugin needs to be activated in the dovecot configuration as usual.
