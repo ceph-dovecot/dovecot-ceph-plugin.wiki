@@ -88,7 +88,7 @@ Example:
    rmb -cfg generated_namespaces=true --yes-i-really-really-mean-it
 
 WARNING: changing values in the dovecot-ceph configuration should be done before
-         storing e-mails in ceph.Otherwise there will be problems accessing old mails.
+         storing e-mails in ceph. Otherwise there will be problems accessing old mails.
 
 === Delete e-mail object
 
