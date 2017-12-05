@@ -2,10 +2,10 @@ The Dovecot dictionaries are a good candidate to be implemented using the Ceph o
 
 Dovecot uses two namespaces for dictionary keys.
 
-* `shared/<key>`: These are shared entries. These keys will be stored in a RADOS object named _<oid>/shared_. <key> will be used as omap key as given.
-* `priv/<key>`: These are private entries for a user. These keys will be stored in a RADOS object named _<oid>/<username>_. <key> will be used as omap key as given.
+`shared/<key>`:: These are shared entries. These keys will be stored in a RADOS object named _<oid>/shared_. <key> will be used as omap key as given.
+`priv/<key>`:: These are private entries for a user. These keys will be stored in a RADOS object named _<oid>/<username>_. <key> will be used as omap key as given.
 
-### Configuration
+== Configuration
 
 To load the plugin, add _dict_rados_ to the list of mail plugins.
 The name of the dict driver is `rados`.
@@ -17,8 +17,8 @@ See http://wiki.dovecot.org/Dictionary[Dovecot Dictionaries] for details.
 
 The configuration parameters are:
 
-* **oid**: The RADOS object id to use.
-* **pool**: The RADOS pool to use for the dictionary objects. The pool name ist optional and defaults to _mail_dictionary_. If the pool is missing, it will be created.
+oid:: The RADOS object id to use.
+pool:: The RADOS pool to use for the dictionary objects. The pool name ist optional and defaults to _mail_dictionary_. If the pool is missing, it will be created.
 
 All key/values are be stored in OMAP key/values of the object <oid>.
 
