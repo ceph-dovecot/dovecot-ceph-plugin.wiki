@@ -1,3 +1,7 @@
+:toc:
+:toc-title: 
+
+== Overview
 The Dovecot dictionaries are a good candidate to be implemented using the Ceph omap key/value store. They are a building block to enable a Dovecot, which runs exclusively on Ceph.
 
 Dovecot uses two namespaces for dictionary keys.
