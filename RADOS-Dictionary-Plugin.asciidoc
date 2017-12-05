@@ -7,13 +7,18 @@ Dovecot uses two namespaces for dictionary keys.
 
 == Configuration
 
-To load the plugin, add _dict_rados_ to the list of mail plugins.
+=== Dovecot
+To load the plugin, add _dict_rados_ to the list of mail plugins to be loaded. There are several ways to do this. Add for example the plugin in `10-mail.conf` to _mail_plugins_.
+
+    mail_plugins = $mail_plugins dict_rados
+
+To enable or disable the plugin per user, you can make your userdb return mail_plugins as an extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
+
 The name of the dict driver is `rados`.
 Add the plugin for example to `10-mail.conf` as _mail\_attribute\_dict_.
 See http://wiki.dovecot.org/Dictionary[Dovecot Dictionaries] for details.
 
     mail_attribute_dict = rados:oid=metadata:pool=mail_dictionary
-    mail_plugins = $mail_plugins dict_rados
 
 The configuration parameters are:
 
@@ -22,7 +27,8 @@ pool:: The RADOS pool to use for the dictionary objects. The pool name ist optio
 
 All key/values are be stored in OMAP key/values of the object <oid>.
 
-See also [Common Configuration](#common-configuration) for more information.
+=== Ceph
+include::Common-Configuration.asciidoc[]
 
 == Testing
 

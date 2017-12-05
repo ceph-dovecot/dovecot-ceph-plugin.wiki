@@ -60,10 +60,15 @@ The restore process works in the following way.
 . The resulting index will only include mails which have a corresponding rados mail object.
 
 == Configuration
+=== Dovecot
+To load the plugin, add _storage_rbox_ to the list of mail plugins to be loaded. There are several ways to do this. Add for example the plugin in `10-mail.conf` to _mail_plugins_.
 
-To load the plugin, add _storage_rbox_ to the list of mail plugins. The name of the mailbox format is `rbox`.
-Add the plugin to `10-mail.conf` as _mail_location_. See http://wiki.dovecot.org/MailLocation[Mail location] for details.
-Cause the index management of Dovecot is used, the description of _path_ and a lot of the optional parameters are valid for rbox, too.
+    mail_plugins = $mail_plugins storage_rbox
+
+To enable or disable the plugin per user, you can make your userdb return mail_plugins as an extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
+
+Add the plugin to `10-mail.conf` as _mail_location_. The name of the mailbox format is `rbox`. See http://wiki.dovecot.org/MailLocation[Mail location] for details.
+Because the index management of Dovecot is used, the description of _path_ and a lot of the optional parameters are valid for rbox, too.
 
 The optional parameters of the mailbox location specification that differ for rbox are:
 
@@ -73,23 +78,20 @@ The optional parameters of the mailbox location specification that differ for rb
 `DIRNAME`:: specifies the directory name used in mailbox directories to store the mailbox files. With rbox the default is "rbox-Mails/". Note that this directory is used only for the mail directory not for index/control directories (but see below).
 `ALT`:: specifies the Alternate storage path for dbox formats. **Not yet supported for rbox.**
 
-All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ can be applied.
-
-The RADOS pool to use for the mail objects defaults to _mail_storage_.
-If the pool is missing, it will be created.
-The default pool name can be overridden with the plugin configuration entry _rbox_pool_name_.
-
-Add for example to dovecot.conf:
+All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ can be applied. Add for example to `10-mail.conf`:
 
     mail_location = rbox:/home/user/dovecot/var/mail/rados/%u
 
-    mail_plugins = $mail_plugins storage_rbox
+The RADOS pool to use for the mail objects defaults to _mail_storage_.
+If the pool is missing, it will be created.
+The default pool name can be overridden with the plugin configuration entry _rbox_pool_name_ in `90-plugin.conf`.
+
     plugin {
       rbox_pool_name = mail_storage
     }
 
 It is possible to configure which mail metadata is stored in RADOS as Xattribute respectively as OMAP value, this 
-can be configured in the plugin section:
+can be configured in the plugin section in `90-plugin.conf`:
 
     plugin {
       rbox_update_immutable = false
@@ -100,7 +102,8 @@ can be configured in the plugin section:
 The possible values for rbox_mutable_metadata and rbox_immutable_metadata can be found under Mail Object Format. 
 For immutable_metadata currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
-See also #common-configuration[Common Configuration] for more information.
+=== Ceph
+include::Common-Configuration.asciidoc[]
 
 == File System Layout
 
