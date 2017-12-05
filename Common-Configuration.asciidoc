@@ -1,0 +1,20 @@
+== Common Configuration
+
+=== Dovecot
+To load the plugins, add _dict_rados_ or _storage_rbox_ to the list of mail plugins to load.
+There are several ways to do this. For example:
+
+Add the plugin in `10-mail.conf` to _mail_plugins_.
+See https://wiki.dovecot.org/ConfigFile?highlight=%28mail_plugins%29[Dovecot Configuration File] for details.
+
+    mail_plugins = $mail_plugins storage_rbox dict_rados
+
+=== Ceph
+The plugin uses the default way for Ceph configuration described in http://docs.ceph.com/doc/master/rados/api/librados-intro/#step-2-configuring-a-cluster-handle[Step 2: Configuring a Cluster Handle]:
+
+1. `rados_conf_parse_env()`: Evaluate the CEPH_ARGS environment variable.
+2. `rados_conf_read_file()`: Search the default locations, and the first found is used. The locations are:
+   * `$CEPH_CONF` (environment variable)
+   * `/etc/ceph/ceph.conf`
+   * `~/.ceph/config`
+   * `ceph.conf` (in the current working directory)
