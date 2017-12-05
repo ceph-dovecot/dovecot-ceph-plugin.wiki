@@ -12,7 +12,7 @@ endif::[]
 
 The mails are saved directly as RADOS objects. All other data are stored as before in the file system. This applies in particular to the data of the lib-index of Dovecot. We assume the file system is designed as shared storage based on CephFS.
 
-Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxFormat/Cydir[Cydir] we developed a hybrid storage as Dovecot plugin. The hybrid storage directly uses the librados for storing mails in Ceph objects. The mail objects are immutable and get stored in one RADOS object. Immutable metadata is stored in omap KV and xattr. The index data is completely managed by Dovecot's lib-index and ends up in CephFS volumes.
+Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxFormat/Cydir[Cydir] we developed a hybrid storage as Dovecot plugin. The hybrid storage directly uses the librados for storing mails in Ceph objects. The mail objects are immutable and get stored in one RADOS object. Immutable metadata is stored in omap KV and XATTR. The index data is completely managed by Dovecot's lib-index and ends up in CephFS volumes.
 
 Because of the way MUAs access mails, it may be necessary to provide a local cache for mails objects. The cache can be located in the main memory or on local (SSD) storage. However, this optimization is optional and will be implemented only if necessary.
 
@@ -20,7 +20,7 @@ The mail objects and CephFS should be placed in different RADOS pools. The mail 
 
 == Mail Object Format
 
-A mail is immutable regarding its RFC5322 content and some attributes know at the time of saving. The RFC5322 content is written as RADOS object data without any modifications. The immutable attributes Dovecot is using, are stored as RADOS xattr. Their values are stored in string representation. Right now, the following attributes are stored with the objects
+A mail is immutable regarding its RFC5322 content and some attributes know at the time of saving. The RFC5322 content is written as RADOS object data without any modifications. The immutable attributes Dovecot is using, are stored as RADOS XATTR. Their values are stored in string representation. Right now, the following attributes are stored with the objects
 
 I:: rbox format version, _string_, currently "0.1"
 G:: Mail GUID, _UUID_ stored as hex string
@@ -64,10 +64,31 @@ Afterwards, it tries to read the mailbox GUID from the index file to determine t
 
 The restore process works in the following way.
 
-.  The tool searches for all Rados objects matching xattr M = Mailbox guid in user namespace (in case no GUID is available, it uses B = Mailbox name)
+.  The tool searches for all RADOS objects matching XATTR M = Mailbox guid in user namespace (in case no GUID is available, it uses B = Mailbox name)
 . Found mail objects are added to the newly created index file.
 . The tool tries to find a matching mail record in cache or backup index file (seq, uid) to complete the newly created index entry.
 . The resulting index will only include mails which have a corresponding rados mail object.
+
+== File System Layout
+
+The files system layout of rbox is quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Wihtout any special configuration the layout is as follows:
+
+`<mail location root>/mailboxes/INBOX/rbox-Mails/dovecot.index*`:: Index files for INBOX
+`<mail location root>/mailboxes/foo/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo"
+`<mail location root>/mailboxes/foo/bar/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo/bar"
+`<mail location root>/dovecot.mailbox.log*`:: Mailbox changelog
+`<mail location root>/subscriptions`:: subscribed mailboxes list
+`<mail location root>/dovecot-uidvalidity*`:: IMAP UID validity
+
+Note that with rbox the Index files actually contain significant data which is held nowhere else. Index files for rbox contain message flags and keywords. This data cannot be automatically recreated, so it is important that Index files are treated with the same care as message data files.
+
+Index files can be stored in a different location by using the INDEX parameter in the mail location specification. If the INDEX parameter is specified, it will make Dovecot look for the Index files as follows:
+
+`<INDEX location>/mailboxes/INBOX/rbox-Mails/dovecot.index*`:: Index files for INBOX
+`<INDEX location>/mailboxes/foo/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo"
+`<INDEX location>/mailboxes/foo/bar/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo/bar"
+
+The mail messages itself are stored in RADOS objects.
 
 == Configuration
 === Dovecot - 10-mail.conf
@@ -149,17 +170,24 @@ The plugin uses the default way for Ceph configuration described in http://docs.
    * `~/.ceph/config`
    * `ceph.conf` (in the current working directory)
 
-Per default, user e-mails are saved under the namespace username/*. For public e-mails which do not have a owner, the namespace public is used. This default leads to a problem, when you allow to rename a username. To solve this, it is possible to generate a global unique identifier (guid) for the namespace and create a user mapping object which stores the user - guid association.
+=== librmb
 
-Currently, this is a setting which can only be changed before you start storing e-mails. This means, if you already have e-mails stored with rbox_generate_namespace=false and change this value to true, the old e-mails are no longer accessible! The configuration is saved as a json object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb CLI.
+==== Namespace usage
+Per default, user e-mails are saved by default using the username as the RADOS namespace. For public e-mails which do not have a owner, the namespace `public` is used. This leads to a problem, when you allow to rename a username. All mails have to be copied from the namespave _oldusername_ to the namespace _newusername_. To overcome this, it is possible to use an username indirection.
+
+For each user a GUID will be generated an used as RADOS namespace. The mapping fomr the username to the internally used GUID will be done using a mapping object named _username_ and containing the GUID as object data. If a username changes only the object id of the mapping object has to be changed.
+ 
+CAUTION: This is a setting which can only be changed *before* you start storing e-mails. This means, if you already have e-mails stored with `rbox_generate_namespace=false` and change this value to `true`, the old e-mails are no longer accessible!
+
+The configuration is saved as a JSON object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb CLI.
 
  rbox_generate_namespace = false
 
 You can specify the namespace where the configuration (user namespace config) will be saved.
 
- rbox_namespac_cfg_ns = rbox_ns_cfg
+ rbox_namespace_cfg_ns = rbox_ns_cfg
 
-If generated_namespace is active, a new ceph object for each user will be created, holding the namespace information.
+If rbox_generate_namespace is active, a new ceph object for each user will be created, holding the namespace information.
 The name of this object will be <username><rbox_ns_suffix>.
 
  rbox_ns_suffix = _namespace
@@ -168,33 +196,12 @@ For mails which are stored in a public folder, the configured public namespace w
 
  public_namespace = public
 
-== File System Layout
-
-The files system layout of rbox is quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Wihtout any special configuration the layout is as follows:
-
-`<mail location root>/mailboxes/INBOX/rbox-Mails/dovecot.index*`:: Index files for INBOX
-`<mail location root>/mailboxes/foo/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo"
-`<mail location root>/mailboxes/foo/bar/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo/bar"
-`<mail location root>/dovecot.mailbox.log*`:: Mailbox changelog
-`<mail location root>/subscriptions`:: subscribed mailboxes list
-`<mail location root>/dovecot-uidvalidity*`:: IMAP UID validity
-
-Note that with rbox the Index files actually contain significant data which is held nowhere else. Index files for rbox contain message flags and keywords. This data cannot be automatically recreated, so it is important that Index files are treated with the same care as message data files.
-
-Index files can be stored in a different location by using the INDEX parameter in the mail location specification. If the INDEX parameter is specified, it will make Dovecot look for the Index files as follows:
-
-`<INDEX location>/mailboxes/INBOX/rbox-Mails/dovecot.index*`:: Index files for INBOX
-`<INDEX location>/mailboxes/foo/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo"
-`<INDEX location>/mailboxes/foo/bar/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo/bar"
-
-The mail messages itself are stored in RADOS objects.
-
-=== Shared and Public Folders
+==== Shared and Public Folders
 
 To configure shared folder access the acl plugin needs to be activated in the dovecot configuration as usual.
 In the namespace configuration you need to use 'rbox' format as mailbox format. The configuration follows the mdbox configuration so rbox:%%h as location is sufficient.
 
-dovecot-ceph-plugin uses the username as RADOS namespace. In case of public folder no namepsace is set.
+dovecot-ceph-plugin uses the username as RADOS namespace. In case of public folder the namespace _public_ is set.
 
 == Testing
 
