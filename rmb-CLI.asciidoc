@@ -1,4 +1,4 @@
-= RMB Command Line Interface =
+= rmb Command Line Interface =
 
 The plugin provides a command line tool which will be installed to %dovecot_home%/bin/rmb.
 The tool gives you access to the ceph mail storage.
