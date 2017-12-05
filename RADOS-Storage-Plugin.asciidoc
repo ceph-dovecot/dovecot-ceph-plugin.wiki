@@ -1,8 +1,6 @@
 :sectlinks:
 :toc: left
 
-toc::[]
-
 == The Hybrid Storage Model
 
 The mails are saved directly as RADOS objects. All other data are stored as before in the file system. This applies in particular to the data of the lib-index of Dovecot. We assume the file system is designed as shared storage based on CephFS.
