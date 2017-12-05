@@ -46,3 +46,210 @@ RECORD: seq=1, uid=568, flags=0x19 (Seen Answered Draft)
 
 If the index data for a mailbox gets lost, there is currently no way to reconstruct the mailbox from the RADOS objects. We use a RADOS namespace per user to make object iteration for a recovery possible.
 
+## Configuration
+
+To load the plugin, add _storage_rbox_ to the list of mail plugins. The name of the mailbox format is `rbox`.
+Add the plugin to `10-mail.conf` as _mail_location_. See http://wiki.dovecot.org/MailLocation[Mail location] for details.
+Cause the index management of Dovecot is used, the description of _path_ and a lot of the optional parameters are valid for rbox, too.
+
+The optional parameters of the mailbox location specification that differ for rbox are:
+
+* `LAYOUT` : specifies the directory layout to use:
+  * `fs`: **The default used by rbox**
+  * `index`: Uses mailbox GUIDs as the directory names. The mapping between mailbox names and GUIDs exists in dovecot.list.index* files.
+* `DIRNAME` : specifies the directory name used in mailbox directories to store the mailbox files. With rbox the default is "rbox-Mails/". Note that this directory is used only for the mail directory not for index/control directories (but see below).
+* `ALT` : specifies the Alternate storage path for dbox formats. **Not yet supported for rbox.**
+
+All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ can be applied.
+
+The RADOS pool to use for the mail objects defaults to _mail_storage_.
+If the pool is missing, it will be created.
+The default pool name can be overridden with the plugin configuration entry _rbox_pool_name_.
+
+Add for example to dovecot.conf:
+
+    mail_location = rbox:/home/user/dovecot/var/mail/rados/%u
+
+    mail_plugins = $mail_plugins storage_rbox
+    plugin {
+      rbox_pool_name = mail_storage
+    }
+
+It is possible to configure which mail metadata is stored in rados as Xattribute respectively as omap value, this 
+can be configured in the plugin section:
+
+    plugin {
+      rbox_update_immutable = false
+      rbox_mutable_metadata = MGPORZVBUIK
+      rbox_immutable_metadata = B 
+    }
+   
+The possible values for rbox_mutable_metadata and rbox_immutable_metadata can be found under Mail Object Format. 
+For immutable_metadata currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
+
+See also #common-configuration[Common Configuration] for more information.
+
+== File System Layout
+
+The files system layout of rbox ist quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Wihtout any special configuration the layout is as follows:
+
+* `<mail location root>/mailboxes/INBOX/rbox-Mails/dovecot.index*` - Index files for INBOX
+* `<mail location root>/mailboxes/foo/rbox-Mails/dovecot.index*` - Index files for mailbox "foo"
+* `<mail location root>/mailboxes/foo/bar/rbox-Mails/dovecot.index*` - Index files for mailbox "foo/bar"
+* `<mail location root>/dovecot.mailbox.log*` - Mailbox changelog
+* `<mail location root>/subscriptions` - subscribed mailboxes list
+* `<mail location root>/dovecot-uidvalidity*` - IMAP UID validity
+
+Note that with rbox the Index files actually contain significant data which is held nowhere else. Index files for rbox contain message flags and keywords. This data cannot be automatically recreated, so it is important that Index files are treated with the same care as message data files.
+
+Index files can be stored in a different location by using the INDEX parameter in the mail location specification. If the INDEX parameter is specified, it will make Dovecot look for the Index files as follows:
+
+* `<INDEX location>/mailboxes/INBOX/rbox-Mails/dovecot.index*` - Index files for INBOX
+* `<INDEX location>/mailboxes/foo/rbox-Mails/dovecot.index*` - Index files for mailbox "foo"
+* `<INDEX location>/mailboxes/foo/bar/rbox-Mails/dovecot.index*` - Index files for mailbox "foo/bar"
+
+The mail messages itself are stored in RADOS objects.
+
+=== Shared and Public Folders
+
+To configure shared folder access the acl plugin needs to be activated in the dovecot configuration as usual.
+In the namespace configuration you need to use 'rbox' format as mailbox format. The configuration follows the mdbox configuration so rbox:%%h as location is sufficient.
+
+dovecot-ceph-plugin uses the username as RADOS namespace. In case of public folder no namepsace is set.
+
+== Testing
+
+We use https://imapwiki.org/ImapTest[ImapTest] for testing the plugin. The Ceph cluster we used for the first tests runs locally and has been created using _vstart.sh_ (See https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md]). We test the protocols IMAP and POP3. Before you can start the tests you have to fit the environment.
+
+For librmb we use https://github.com/google/googletest[googletest] C++ Framework. Googletest library is added as git submodule you can clone googletest with: git submodule update --init --recursive
+
+The configuration assumes a Ceph cluster running locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/doc/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
+
+    ../src/vstart.sh -X -n -l
+
+=== Common
+Create 100 user:
+Name = t1 .. t100, Password = t
+
+etc/passwd:
+
+----
+t1:{PLAIN}t::::::
+t2:{PLAIN}t::::::
+t3:{PLAIN}t::::::
+...
+t100:{PLAIN}t::::::
+----
+
+Script to create the users:
+
+----
+#!/bin/bash
+for i in {1..100}
+    do
+         echo "t$i:{PLAIN}t::::::" >> passwd
+    done
+----
+
+=== IMAP
+It is not ncecessary to add or modify test profiles.
+ImapTest can be started with the following command.
+
+    imaptest user=t%d pass=t port=10143
+
+=== POP3
+If POP3 is used for the ImapTest, it is necessary to add or modify some configuration entries.
+
+#### System
+
+    ulimit -n 3072
+    ulimit -s unlimited
+
+=== Dovecot / LMTP
+Enable POP3 and LMTP via etc/dovecot/dovecot.conf:
+
+    protocols = imap pop3 lmtp
+
+Add or change the following entry of etc/dovecot/conf.d/10-master.conf:
+
+----
+default_process_limit = 500
+default_client_limit = 3000
+
+service lmtp {
+  unix_listener lmtp {
+    #mode = 0666
+  }
+
+  inet_listener lmtp {
+    address = 127.0.0.1 ::1
+    port = 10024
+  }
+}
+----
+
+=== ImapTest
+To run ImapTest with POP3 you have to use a profile file which sets POP3 as the client protocol.
+
+.POP3 profile example
+----
+lmtp_port = 10024
+#lmtp_max_parallel_count = 500
+total_user_count = 100
+rampup_time = 30s
+
+user aggressive {
+  #username_prefix = test
+  username_format = t%n
+  count = 80%
+
+  mail_inbox_delivery_interval = 10s
+  mail_spam_delivery_interval = 5s
+  mail_action_delay = 2s
+  mail_action_repeat_delay = 1s
+  mail_session_length = 3 min
+
+  mail_send_interval = 10s
+  mail_write_duration = 5s
+
+  mail_inbox_reply_percentage = 50
+  mail_inbox_delete_percentage = 5
+  mail_inbox_move_percentage = 5
+  mail_inbox_move_filter_percentage = 10
+}
+
+user normal {
+  username_format = t%n
+  count = 20%
+
+  mail_inbox_delivery_interval = 5 min
+  mail_spam_delivery_interval = 3 min
+  mail_action_delay = 3 min
+  mail_action_repeat_delay = 10s
+  mail_session_length = 20 min
+
+  mail_send_interval = 10 min
+  mail_write_duration = 2 min
+
+  mail_inbox_reply_percentage = 50
+  mail_inbox_delete_percentage = 5
+  mail_inbox_move_percentage = 5
+  mail_inbox_move_filter_percentage = 10
+}
+
+client pop3 {
+  count = 90%
+  connection_max_count = 1
+  protocol = pop3
+  pop3_keep_mails = no
+  login_interval = 1min
+}
+
+client pop3 {
+  count = 10%
+  connection_max_count = 1
+  protocol = pop3
+  pop3_keep_mails = yes
+  login_interval = 1min
+}
+----
