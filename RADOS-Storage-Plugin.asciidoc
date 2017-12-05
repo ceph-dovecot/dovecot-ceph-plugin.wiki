@@ -1,5 +1,5 @@
-:sectlinks:
-:toc: left
+:toc:
+:toc-title: 
 
 == The Hybrid Storage Model
 
