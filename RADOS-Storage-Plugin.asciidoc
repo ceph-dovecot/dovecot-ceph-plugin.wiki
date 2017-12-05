@@ -140,9 +140,6 @@ plugin {
   rbox_pool_name = mail_storage
   rbox_config_obj_name=rbox_cfg
 
-  rbox_update_immutable = false
-  rbox_mutable_metadata = MGPORZVBUIK
-  rbox_immutable_metadata = B
 }
 ----
 
