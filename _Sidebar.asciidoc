@@ -1,3 +1,4 @@
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/Home[Home]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin[RADOS Storage Plugin]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Dictionary-Plugin[RADOS Dictionary Plugin]
+* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[RMB CLI]

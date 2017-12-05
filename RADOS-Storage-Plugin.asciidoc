@@ -44,11 +44,22 @@ RECORD: seq=1, uid=568, flags=0x19 (Seen Answered Draft)
                    : message_count = 1404118538
 ----
 
-If the index data for a mailbox gets lost, there is currently no way to reconstruct the mailbox from the RADOS objects. We use a RADOS namespace per user to make object iteration for a recovery possible.
+WARNING: If the index data for a mailbox gets lost, there are currently only limited ways to reconstruct the mailbox from the RADOS objects. We use a RADOS namespace per user to make object iteration for a recovery possible.
 
-TODO: write more about reconstruction
+=== Restore Index
 
-## Configuration
+To restore a rbox index, Dovecot's tool `doveadm force-resync -u user <MAILBOX_NAME>` can be used.
+The tool first makes a backup of the current index file if it exists.
+Afterwards, it tries to read the mailbox GUID from the index file to determine the mailbox unique identifier. If GUID cannot be found, the mailbox name given in the doveadm command line argument will be used.
+
+The restore process works in the following way.
+
+.  The tool searches for all Rados objects matching xattr M = Mailbox guid in user namespace (in case no GUID is available, it uses B = Mailbox name)
+. Found mail objects are added to the newly created index file.
+. The tool tries to find a matching mail record in cache or backup index file (seq, uid) to complete the newly created index entry.
+. The resulting index will only include mails which have a corresponding rados mail object.
+
+== Configuration
 
 To load the plugin, add _storage_rbox_ to the list of mail plugins. The name of the mailbox format is `rbox`.
 Add the plugin to `10-mail.conf` as _mail_location_. See http://wiki.dovecot.org/MailLocation[Mail location] for details.
@@ -167,7 +178,7 @@ If POP3 is used for the ImapTest, it is necessary to add or modify some configur
     ulimit -n 3072
     ulimit -s unlimited
 
-=== Dovecot / LMTP
+==== Dovecot / LMTP
 Enable POP3 and LMTP via etc/dovecot/dovecot.conf:
 
     protocols = imap pop3 lmtp
@@ -190,7 +201,7 @@ service lmtp {
 }
 ----
 
-=== ImapTest
+==== ImapTest
 To run ImapTest with POP3 you have to use a profile file which sets POP3 as the client protocol.
 
 .POP3 profile example
