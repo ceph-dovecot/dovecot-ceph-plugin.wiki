@@ -127,18 +127,6 @@ The following setting defines the RADOS pool used to store the e-mails. The defa
 
  rbox_pool_name = mail_storage
 
-It may makes sense to update immutable attributes to keep track of changes. You can set the following setting to true to enable this feature.
-
- rbox_update_immutable = false
-
-You can define which metadata attributes should be saved as ceph XATTR. See dovecot-plugin readme for metadata details.
-
- rbox_mutable_metadata = MGPORZVBUI
-
-Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index.
-
- rbox_immutable_metadata = B
-
 You can specify which dovecot-ceph configuration should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin ceph configuration from a ceph object with this oid. If it fails, it will create a default configuration.
 
  rbox_config_obj_name=rbox_cfg
