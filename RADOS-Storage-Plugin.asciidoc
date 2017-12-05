@@ -29,12 +29,12 @@ S:: Save Date as https://en.wikipedia.org/wiki/Unix_time[Unix time], _long_ stor
 P:: POP3 UIDL, _string_
 O:: POP3 Order, _unsigned int_ stored as string
 M:: Mailbox GUID, Mailbox GUID as hex string
-Z:: Physical Size, mails physical size, TODO units, type
-V:: Virtual Size, mails's virtual size, TODO units, type
+Z:: Physical Size, mails physical size in bytes as _uint64_t_ stored as string
+V:: Virtual Size, mails's virtual size in bytes as _uint64_t_ stored as string
 U:: Mail UID, _uint32_t_ stored as string
-A:: From Envelope, string
-K:: Mail Keywords, TODO format
-F:: Mail Flags, TODO format
+A:: From Envelope, _string_
+K:: Mail Keywords, _string_ with prefix 'k_'+<keyword_idx>
+F:: Mail Flags, _string_ as hex with leading 0x
 
 All writable attributes like flags or keywords are stored in Dovecot index files only.
 
