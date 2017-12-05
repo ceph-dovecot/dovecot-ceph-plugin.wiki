@@ -143,8 +143,6 @@ plugin {
 }
 ----
 
-The possible values for rbox_mutable_metadata and rbox_immutable_metadata can be found under Mail Object Format. For immutable_metadata currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
-
 === Ceph
 The plugin uses the default way for Ceph configuration described in http://docs.ceph.com/doc/master/rados/api/librados-intro/#step-2-configuring-a-cluster-handle[Step 2: Configuring a Cluster Handle]:
 
@@ -194,6 +192,8 @@ You can define which metadata attributes should be saved as ceph XATTR. See dove
 Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index.
 
  rbox_updateable_attributes = B
+
+The possible values for rbox_mail_attributes and rbox_updateable_attributes can be found under Mail Object Format. For rbox_updateable_attributes currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
 ==== Shared and Public Folders
 
