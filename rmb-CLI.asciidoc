@@ -90,6 +90,30 @@ Example:
 WARNING: changing values in the dovecot-ceph configuration should be done before
          storing e-mails in ceph.Otherwise there will be problems accessing old mails.
 
+=== Delete e-mail object
+
+ rmb -N <username> -D <oid> --yes-i-really-really-mean-it
+
+Example:
+
+ rmb -N t -D 00109203d4d61f5a0c7600009c60bf7 --yes-i-really-really-mean-it
+
+
+WARNING: Deleting a e-mail object will not notify dovecot about the deletion, 
+         so if you delete an object make sure that dovecot does not have a 
+         reference to it. Otherwise you have a corrupt mailbox.
+
+=== Rename a user
+
+ Renaming a user is only available if the config option generated-namespace is set to true. 
+ rmb -N <username> -R <username> --yes-i-really-really-mean-it
+
+Example:
+
+ The following example renames the user t to t2. Effectively it renames 
+ the namespace configuration object from user t to t2.  
+ rmb -N t -R t2 --yes-i-really-really-mean-it
+
 === Getting help
 
 Accessing the man page
