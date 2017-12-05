@@ -12,7 +12,7 @@ endif::[]
 
 The mails are saved directly as RADOS objects. All other data are stored as before in the file system. This applies in particular to the data of the lib-index of Dovecot. We assume the file system is designed as shared storage based on CephFS.
 
-Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxFormat/Cydir[Cydir] we developed a hybrid storage as Dovecot plugin. The hybrid storage directly uses the librados for storing mails in Ceph objects. The mail objects are immutable and get stored in one RADOS object. Immutable metadata is stored in omap KV and xattr. The index data is completely managed by Dvovecot's lib-index and ends up in CephFS volumes.
+Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxFormat/Cydir[Cydir] we developed a hybrid storage as Dovecot plugin. The hybrid storage directly uses the librados for storing mails in Ceph objects. The mail objects are immutable and get stored in one RADOS object. Immutable metadata is stored in omap KV and xattr. The index data is completely managed by Dovecot's lib-index and ends up in CephFS volumes.
 
 Because of the way MUAs access mails, it may be necessary to provide a local cache for mails objects. The cache can be located in the main memory or on local (SSD) storage. However, this optimization is optional and will be implemented only if necessary.
 
@@ -98,6 +98,10 @@ When running Ceph with default settings, the default cluster name is _ceph_, whi
 
  rbox_cluster_name = ceph
 
+If you do not specify a rados user name, the plugin will use client.admin as the default user name.
+
+ rados_user_name = client.admin
+
 The following setting defines the RADOS pool used to store the e-mails. The default is _mail_storage_. If the pool is missing, it will be created.
 
  rbox_pool_name = mail_storage
@@ -123,6 +127,7 @@ All this  can be configured in the plugin section in `90-plugin.conf`:
 ----
 plugin {
   rbox_cluster_name = ceph
+  rados_user_name = client.admin
   rbox_pool_name = mail_storage
   rbox_config_obj_name=rbox_cfg
 
