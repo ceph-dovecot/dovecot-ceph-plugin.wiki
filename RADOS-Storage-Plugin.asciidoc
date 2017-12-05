@@ -60,7 +60,7 @@ The restore process works in the following way.
 . The resulting index will only include mails which have a corresponding rados mail object.
 
 == Configuration
-=== Dovecot
+=== Dovecot - 10-mail.conf
 To load the plugin, add _storage_rbox_ to the list of mail plugins to be loaded. There are several ways to do this. Add for example the plugin in `10-mail.conf` to _mail_plugins_.
 
     mail_plugins = $mail_plugins storage_rbox
@@ -82,28 +82,76 @@ All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ c
 
     mail_location = rbox:/home/user/dovecot/var/mail/rados/%u
 
-The RADOS pool to use for the mail objects defaults to _mail_storage_.
-If the pool is missing, it will be created.
-The default pool name can be overridden with the plugin configuration entry _rbox_pool_name_ in `90-plugin.conf`.
+=== Dovecot - 90-plugin.conf
 
-    plugin {
-      rbox_pool_name = mail_storage
-    }
+When running Ceph with default settings, the default cluster name is _ceph_, which means you would save your Ceph configuration file with the file name ceph.conf in the `/etc/ceph/` default directory. When you are running several clusters you may need to change this value.
 
-It is possible to configure which mail metadata is stored in RADOS as Xattribute respectively as OMAP value, this 
-can be configured in the plugin section in `90-plugin.conf`:
+ rbox_cluster_name = ceph
 
-    plugin {
-      rbox_update_immutable = false
-      rbox_mutable_metadata = MGPORZVBUIK
-      rbox_immutable_metadata = B 
-    }
-   
-The possible values for rbox_mutable_metadata and rbox_immutable_metadata can be found under Mail Object Format. 
-For immutable_metadata currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
+The following setting defines the RADOS pool used to store the e-mails. The default is _mail_storage_. If the pool is missing, it will be created.
+
+ rbox_pool_name = mail_storage
+
+It may makes sense to update immutable attributes to keep track of changes. You can set the following setting to true to enable this feature.
+
+ rbox_update_immutable = false
+
+You can define which metadata attributes should be saved as ceph XATTR. See dovecot-plugin readme for metadata details.
+
+ rbox_mutable_metadata = MGPORZVBUI
+
+Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index.
+
+ rbox_immutable_metadata = B
+
+You can specify which dovecot-ceph configuration should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin ceph configuration from a ceph object with this oid. If it fails, it will create a default configuration.
+
+ rbox_config_obj_name=rbox_cfg
+
+All this  can be configured in the plugin section in `90-plugin.conf`:
+
+----
+plugin {
+  rbox_cluster_name = ceph
+  rbox_pool_name = mail_storage
+  rbox_config_obj_name=rbox_cfg
+
+  rbox_update_immutable = false
+  rbox_mutable_metadata = MGPORZVBUIK
+  rbox_immutable_metadata = B
+}
+----
+
+The possible values for rbox_mutable_metadata and rbox_immutable_metadata can be found under Mail Object Format. For immutable_metadata currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
 === Ceph
-include::Common-Configuration.asciidoc[]
+The plugin uses the default way for Ceph configuration described in http://docs.ceph.com/doc/master/rados/api/librados-intro/#step-2-configuring-a-cluster-handle[Step 2: Configuring a Cluster Handle]:
+
+1. `rados_conf_parse_env()`: Evaluate the CEPH_ARGS environment variable.
+2. `rados_conf_read_file()`: Search the default locations, and the first found is used. The locations are:
+   * `$CEPH_CONF` (environment variable)
+   * `/etc/ceph/ceph.conf`
+   * `~/.ceph/config`
+   * `ceph.conf` (in the current working directory)
+
+Per default, user e-mails are saved under the namespace username/*. For public e-mails which do not have a owner, the namespace public is used. This default leads to a problem, when you allow to rename a username. To solve this, it is possible to generate a global unique identifier (guid) for the namespace and create a user mapping object which stores the user - guid association.
+
+Currently, this is a setting which can only be changed before you start storing e-mails. This means, if you already have e-mails stored with rbox_generate_namespace=false and change this value to true, the old e-mails are no longer accessible! The configuration is saved as a json object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb CLI.
+
+ rbox_generate_namespace = false
+
+You can specify the namespace where the configuration (user namespace config) will be saved.
+
+ rbox_namespac_cfg_ns = rbox_ns_cfg
+
+If generated_namespace is active, a new ceph object for each user will be created, holding the namespace information.
+The name of this object will be <username><rbox_ns_suffix>.
+
+ rbox_ns_suffix = _namespace
+
+For mails which are stored in a public folder, the configured public namespace will be used.
+
+ public_namespace = public
 
 == File System Layout
 

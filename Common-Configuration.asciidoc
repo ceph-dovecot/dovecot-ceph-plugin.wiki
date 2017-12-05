@@ -1,8 +1,0 @@
-The plugin uses the default way for Ceph configuration described in http://docs.ceph.com/doc/master/rados/api/librados-intro/#step-2-configuring-a-cluster-handle[Step 2: Configuring a Cluster Handle]:
-
-1. `rados_conf_parse_env()`: Evaluate the CEPH_ARGS environment variable.
-2. `rados_conf_read_file()`: Search the default locations, and the first found is used. The locations are:
-   * `$CEPH_CONF` (environment variable)
-   * `/etc/ceph/ceph.conf`
-   * `~/.ceph/config`
-   * `ceph.conf` (in the current working directory)
