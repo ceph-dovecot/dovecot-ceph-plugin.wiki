@@ -103,9 +103,9 @@ WARNING: Deleting an e-mail object will not notify dovecot about the deletion,
          so if you delete an object make sure that dovecot does not have a 
          reference to it. Otherwise you have a corrupt mailbox.
 
-=== Rename an user
+=== Rename a user
 
- Renaming an user is only available if the config option generated-namespace is set to true. 
+ Renaming a user is only available if the config option generated-namespace is set to true. 
  rmb -N <username> -R <username> --yes-i-really-really-mean-it
 
 Example:
