@@ -195,7 +195,10 @@ Currently, the only immutable metadata attribute which can be updated is the ori
 
 The possible values for rbox_mail_attributes and rbox_updateable_attributes can be found under Mail Object Format. For rbox_updateable_attributes currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
-==== Default configuration
+==== Default JSON configuration
+
+The following shows the default dovecot-ceph plugin configuration.
+
 ----
  {
    "generated_namespace": "false",
