@@ -190,7 +190,7 @@ CAUTION: This is a setting which can only be changed *before* you start storing 
 
 ==== Metadata Usage
 
-A mail object stores, besides the mail itself, some immutable or mutable metadata as desribed above. The configuration allowes to define which an when the attributes are saved.
+A mail object stores, besides the mail itself, some immutable or mutable metadata as desribed above. The configuration allows to define which an when the attributes are saved.
 
 `rbox_update_attributes`::
 It may makes sense to update attributes after the initial save to keep track of changes. The default is `false`.
