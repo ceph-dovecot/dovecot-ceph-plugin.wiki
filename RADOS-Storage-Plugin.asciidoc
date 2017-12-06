@@ -176,7 +176,7 @@ The name of this object will be <username><rbox_ns_suffix>.
 
 For mails which are stored in a public folder, the configured public namespace will be used.
 
- public_namespace = public
+ rbox_public_namespace = public
 
 ==== Metadata usage
 
@@ -201,10 +201,10 @@ The following shows the default dovecot-ceph plugin configuration.
 [source,json]
 ----
  {
-   "generated_namespace": "false",
-   "ns_cfg": "rbox_ns_cfg",
-   "ns_suffix": "_namespace",
-   "public_namespace": "public",
+   "rbox_generated_namespace": "false",
+   "rbox_ns_cfg": "rbox_ns_cfg",
+   "rbox_ns_suffix": "_namespace",
+   "rbox_public_namespace": "public",
    "rbox_mail_attributes": "MGPORZVBUIK",
    "rbox_updateable_attributes": "B",
    "rbox_update_attributes": "false"
