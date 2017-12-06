@@ -29,12 +29,15 @@ The name of the dict driver is `rados`.
 Add the plugin for example to `10-mail.conf` as _mail\_attribute\_dict_.
 See http://wiki.dovecot.org/Dictionary[Dovecot Dictionaries] for details.
 
-    mail_attribute_dict = rados:oid=metadata:pool=mail_dictionary
+    mail_attribute_dict = rados:oid=metadata:pool=mail_dictionary:dict_cluster_name=ceph:dict_user_name=client.admin:dict_cfg_object_name=rbox_cfg
 
 The configuration parameters are:
 
 oid:: The RADOS object id to use.
 pool:: The RADOS pool to use for the dictionary objects. The pool name ist optional and defaults to _mail_dictionary_. If the pool is missing, it will be created.
+dict_cluser_name:: The ceph cluster name, default is ceph
+dict_user_name:: The ceph cluster user, default is client.admin
+dict_cfg_object_name:: The dovecot-ceph plugin json configuration object name, default is rbox_cfg
 
 All key/values are be stored in OMAP key/values of the object <oid>.
 
