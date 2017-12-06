@@ -163,16 +163,16 @@ CAUTION: This is a setting which can only be changed *before* you start storing 
 
 The configuration is saved as a JSON object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb CLI.
 
- rbox_generate_namespace = false
+ generate_namespace = false
 
 You can specify the namespace where the configuration (user namespace config) will be saved.
 
- rbox_namespace_cfg_ns = rbox_ns_cfg
+ namespace_cfg_ns = rbox_ns_cfg
 
 If rbox_generate_namespace is active, a new Ceph object for each user will be created, holding the namespace information.
 The name of this object will be <username><rbox_ns_suffix>.
 
- rbox_ns_suffix = _namespace
+ ns_suffix = _namespace
 
 For mails which are stored in a public folder, the configured public namespace will be used.
 
@@ -201,9 +201,9 @@ The following shows the default librmb configuration. This configuration will be
 [source,json]
 ----
  {
-   "rbox_generated_namespace": "false",
-   "rbox_ns_cfg": "rbox_ns_cfg",
-   "rbox_ns_suffix": "_namespace",
+   "generated_namespace": "false",
+   "ns_cfg": "rbox_ns_cfg",
+   "ns_suffix": "_namespace",
    "rbox_public_namespace": "public",
    "rbox_mail_attributes": "MGPORZVBUIK",
    "rbox_updateable_attributes": "B",
