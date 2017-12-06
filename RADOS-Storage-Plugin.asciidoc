@@ -119,9 +119,9 @@ When running Ceph with default settings, the default cluster name is _ceph_, whi
 
  rbox_cluster_name = ceph
 
-If you do not specify a RADOS user name, the plugin will use client.admin as the default user name. You can change the username with the rados_user_name option.
+If you do not specify a RADOS user name, the plugin will use client.admin as the default user name. You can change the username with the rbox_user_name option.
 
- rados_user_name = client.admin
+ rbox_user_name = client.admin
 
 The following setting defines the RADOS pool used to store the e-mails. The default is _mail_storage_. If the pool is missing, it will be created.
 
@@ -129,16 +129,16 @@ The following setting defines the RADOS pool used to store the e-mails. The defa
 
 You can specify which configuration object should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin Ceph configuration from a Ceph object with this oid. If it fails, it will create a default configuration.
 
- rbox_config_obj_name=rbox_cfg
+ rbox_config_obj_name=rmb_cfg
 
-All this  can be configured in the plugin section in `90-plugin.conf`:
+All this can be configured in the plugin section in `90-plugin.conf`:
 
 ----
 plugin {
   rbox_cluster_name = ceph
-  rados_user_name = client.admin
+  rbox_user_name = client.admin
   rbox_pool_name = mail_storage
-  rbox_config_obj_name = rbox_cfg
+  rbox_config_obj_name = rmb_cfg
 }
 ----
 
@@ -154,62 +154,54 @@ The plugin uses the default way for Ceph configuration described in http://docs.
 
 === librmb
 
-==== Namespace Usage
-Per default, user e-mails are saved using the username as the RADOS namespace. For public e-mails which do not have a owner, the namespace `public` is used. This leads to a problem, when you allow to rename a username. All mails have to be copied from the namespace _oldusername_ to the namespace _newusername_. To overcome this, it is possible to use an username indirection.
+The configuration for the librmb is stored in a wellknown RADOS object named `rmb_cfg` as a JSON document.
+The name can be overridden by the Dovecot plugin configuration `rbox_config_obj_name` and can be modified and created with the rmb CLI.
 
-For each user a GUID will be generated and used as RADOS namespace. The mapping from the username to the internally used GUID will be done using a mapping object named _username_ and containing the GUID as object data. If a username changes only the object id of the mapping object has to be changed.
- 
-CAUTION: This is a setting which can only be changed *before* you start storing e-mails. This means, if you already have e-mails stored with `rbox_generate_namespace=false` and change this value to `true`, the old e-mails are no longer accessible!
-
-The configuration is saved as a JSON object accessible via the oid <rbox_config_obj_name> and can be modified and created with the rmb CLI.
-
- generate_namespace = false
-
-You can specify the namespace where the configuration (user namespace config) will be saved.
-
- namespace_cfg_ns = rbox_ns_cfg
-
-If rbox_generate_namespace is active, a new Ceph object for each user will be created, holding the namespace information.
-The name of this object will be <username><rbox_ns_suffix>.
-
- ns_suffix = _namespace
-
-For mails which are stored in a public folder, the configured public namespace will be used. No suffix will be added to this namespace to avoid collisions with username based namespaces.
-
- rbox_public_namespace = public
-
-==== Metadata Usage
-
-It may makes sense to update immutable attributes to keep track of changes. You can set the following setting to true to enable this feature.
-
- rbox_update_attributes = false
-
-You can define which metadata attributes should be saved as Ceph XATTR. See dovecot-plugin readme for metadata details.
-
- rbox_mail_attributes = MGPORZVBUI
-
-Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index.
-
- rbox_updateable_attributes = B
-
-The possible values for rbox_mail_attributes and rbox_updateable_attributes can be found under Mail Object Format. For `rbox_updateable_attributes` currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
-
-==== Default JSON configuration
-
-The following shows the default librmb configuration. This configuration will be crated if the configuration object in a RADOS pool is missing.
+The following shows the default librmb configuration. This configuration will be created if the configuration object in a RADOS pool is missing.
 
 [source,json]
 ----
  {
-   "generated_namespace": "false",
-   "ns_cfg": "rbox_ns_cfg",
-   "ns_suffix": "_namespace",
+   "user_mapping": "false",
+   "user_ns": "users",
+   "user_suffix": "_u",
    "rbox_public_namespace": "public",
    "rbox_mail_attributes": "MGPORZVBUIK",
    "rbox_updateable_attributes": "B",
    "rbox_update_attributes": "false"
  }
 ----
+
+==== Namespace Usage
+Per default, user e-mails are saved using the username as the RADOS namespace. For public e-mails which do not have a owner, the namespace `public` is used. This leads to a problem, when you allow to rename a username. All mails have to be copied from the namespace _oldusername_ to the namespace _newusername_. To overcome this, it is possible to use an username indirection.
+
+For each user a GUID will be generated and used as RADOS namespace. The mapping from the username to the internally used GUID will be done using a mapping object named _username_ and containing the GUID as object data. If a username changes, only the object id of the mapping object has to be changed.
+ 
+CAUTION: This is a setting which can only be changed *before* you start storing e-mails. This means, if you already have e-mails stored with `user_mapping=false` and change this value to `true`, the old e-mails are no longer accessible and vice versa.
+
+`user_mapping`:: Enable username mapping. The default is `false`.
+
+`user_ns`:: You can specify the namespace where the username mapping objects will be saved. The default is `users`.
+
+`user_suffix`:: If `user_mapping` is active, a new Ceph object for each user will be created, holding the namespace information. The name of this object will be <username><user_suffix>. This avoids collisions between system namspaces and username based namespaces. The default is `_u`.
+
+`rbox_public_namespace`:: For mails which are stored in a public folder, the configured public namespace will be used. No suffix will be added to this namespace to avoid collisions with username based namespaces. The default is `public`.
+
+
+==== Metadata Usage
+
+A mail object stores, besides the mail itself, some immutable or mutable metadata as desribed above. The configuration allowes to define which an when the attributes are saved.
+
+`rbox_update_attributes`::
+It may makes sense to update attributes after the initial save to keep track of changes. The default is `false`.
+
+`rbox_mail_attributes`::
+You can define which metadata attributes should be saved as Ceph XATTR. See <<RADOS Mail Object Format>> for metadata details. The default is `MGPORZVBUI`.
+
+`rbox_updateable_attributes`:: Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index. The default is `B`
+
+The possible values for `rbox_mail_attributes` and r`box_updateable_attributes` can be found under <<RADOS Mail Object Format>>. For `rbox_updateable_attributes` currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
+
 ==== Ceph Object and Namespace Layout
 
 The RADOS objects that hold the mails are are stored in a per user namespace. The tree based on the default configuration would look like this.
@@ -218,8 +210,8 @@ The RADOS objects that hold the mails are are stored in a per user namespace. Th
 root
 ├── public                                <1>
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
-├── rbox_cfg                              <2> 
-└── <username>_namespace                  <3>
+├── rmb_cfg                               <2>
+└── <username>_u                          <3>
     └── 4463b919b3b9275a5f3100009c60b9f7
 ----
 <1> This namespace contains the public mail objects.
@@ -235,10 +227,10 @@ root
 │   └── 4463b919b3b9275a5f3100009c60b9f7
 ├── 9ACDA05123BC4C5D96D3E322AF241CFE      <2>
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
-├── rbox_cfg                              <3>
-└── rbox_ns_cfg                           <4>
+├── rmb_cfg                               <3>
+└── user                                  <4>
     ├── public                            <5>
-    └── <username>_namespace              <6>
+    └── <username>_u                      <6>
 ----
 <1> This namespace contains the mail objects of _username_.
 <2> This namespace contains the mail objects of _public_.
