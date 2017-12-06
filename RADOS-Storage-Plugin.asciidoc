@@ -233,16 +233,17 @@ root
 │   └── 4463b919b3b9275a5f3100009c60b9f7
 ├── 9ACDA05123BC4C5D96D3E322AF241CFE      <2>
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
-├── rbox_cfg
-└── rbox_ns_cfg                           <3>
-    ├── public_namespace                  <4>
-    └── <username>_namespace              <5>
+├── rbox_cfg                              <3>
+└── rbox_ns_cfg                           <4>
+    ├── public_namespace                  <5>
+    └── <username>_namespace              <6>
 ----
 <1> This namespace contains the mail objects of _username_.
 <2> This namespace contains the mail objects of _public_.
 <3> This namespace contains the indirection objects.
-<4> This object contains the GUID of the actual namespace for _public_. In this example `9ACDA05123BC4C5D96D3E322AF241CFE `.
-<5> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
+<4> This object holds the JSON configuration.
+<5> This object contains the GUID of the actual namespace for _public_. In this example `9ACDA05123BC4C5D96D3E322AF241CFE`.
+<6> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
 
 ==== Shared and Public Folders
 
