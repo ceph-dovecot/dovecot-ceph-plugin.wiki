@@ -215,23 +215,32 @@ The following shows the default dovecot-ceph plugin configuration.
 Default ceph tree without namespace indirection
 ----
 root
-├── public
+├── public                                <1>
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
-├── rbox_cfg
-└── <username>
+├── rbox_cfg                              <2> 
+└── <username>                            <3>
     └── 4463b919b3b9275a5f3100009c60b9f7
 ----
+<1> This namespace contains the public mail objects.
+<2> This object holds the JSON configuration.
+<3> This object contains the GUID of the the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
+
 Example ceph tree with namespace indirection, the object rbox_ns_cfg holds the
 mapping of username and generated namespace id.
 ----    
-  root
-  |-rbox_cfg
-  |-rbox_ns_cfg
-  | |-<username>_namespace
-  |-56e00f36a2ba275ad00700009c60b9f7
-    |-54e00f36a2ba275ad00700009c60b9f7
+root
+├── 4440BDE7DC844DBC88BBCD3185A038B5      <1>
+│   └── 4463b919b3b9275a5f3100009c60b9f7
+├── 9ACDA05123BC4C5D96D3E322AF241CFE
+│   └── 78DA8E6FA63746FAB89271CA2AF72BA4
+├── rbox_cfg
+└── rbox_ns_cfg                           <2>
+    ├── public_namespace 
+    └── <username>_namespace              <3>
 ----
-
+<1> This namespace contains the mail objects of _username_.
+<2> This namespace contains the indirection objects.
+<3> This object contains the GUID of the the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
 
 ==== Shared and Public Folders
 
