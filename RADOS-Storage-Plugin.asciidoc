@@ -154,7 +154,7 @@ The plugin uses the default way for Ceph configuration described in http://docs.
 
 === librmb
 
-==== Namespace usage
+==== Namespace Usage
 Per default, user e-mails are saved using the username as the RADOS namespace. For public e-mails which do not have a owner, the namespace `public` is used. This leads to a problem, when you allow to rename a username. All mails have to be copied from the namespace _oldusername_ to the namespace _newusername_. To overcome this, it is possible to use an username indirection.
 
 For each user a GUID will be generated and used as RADOS namespace. The mapping from the username to the internally used GUID will be done using a mapping object named _username_ and containing the GUID as object data. If a username changes only the object id of the mapping object has to be changed.
@@ -178,7 +178,7 @@ For mails which are stored in a public folder, the configured public namespace w
 
  rbox_public_namespace = public
 
-==== Metadata usage
+==== Metadata Usage
 
 It may makes sense to update immutable attributes to keep track of changes. You can set the following setting to true to enable this feature.
 
@@ -210,7 +210,7 @@ The following shows the default librmb configuration. This configuration will be
    "rbox_update_attributes": "false"
  }
 ----
-==== Ceph Objectstorage layout
+==== Ceph Object and Namespace Layout
 
 The RADOS objects that hold the mails are are stored in a per user namespace. The tree based on the default configuration would look like this.
 
