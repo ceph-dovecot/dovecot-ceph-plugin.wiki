@@ -64,7 +64,7 @@ Afterwards, it tries to read the mailbox GUID from the index file to determine t
 
 The restore process works in the following way.
 
-.  The tool searches for all RADOS objects matching XATTR M = Mailbox guid in user namespace (in case no GUID is available, it uses B = Mailbox name)
+. The tool searches for all RADOS objects matching XATTR `M == <Mailbox GUID>` in user namespace (in case no GUID is available, it uses `B == <Mailbox name>`)
 . Found mail objects are added to the newly created index file.
 . The tool tries to find a matching mail record in cache or backup index file (seq, uid) to complete the newly created index entry.
 . The resulting index will only include mails which have a corresponding rados mail object.
@@ -94,7 +94,7 @@ The mail messages itself are stored in RADOS objects.
 === Dovecot - 10-mail.conf
 To load the plugin, add _storage_rbox_ to the list of mail plugins to be loaded. There are several ways to do this. Add for example the plugin in `10-mail.conf` to _mail_plugins_.
 
-    mail_plugins = $mail_plugins storage_rbox
+ mail_plugins = $mail_plugins storage_rbox
 
 To enable or disable the plugin per user, you can make your userdb return mail_plugins as an extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
 
@@ -111,7 +111,7 @@ The optional parameters of the mailbox location specification that differ for rb
 
 All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ can be applied. Add for example to `10-mail.conf`:
 
-    mail_location = rbox:/home/user/dovecot/var/mail/rados/%u
+ mail_location = rbox:/home/user/dovecot/var/mail/rados/%u
 
 === Dovecot - 90-plugin.conf
 
@@ -138,8 +138,7 @@ plugin {
   rbox_cluster_name = ceph
   rados_user_name = client.admin
   rbox_pool_name = mail_storage
-  rbox_config_obj_name=rbox_cfg
-
+  rbox_config_obj_name = rbox_cfg
 }
 ----
 
@@ -199,6 +198,7 @@ The possible values for rbox_mail_attributes and rbox_updateable_attributes can 
 
 The following shows the default dovecot-ceph plugin configuration.
 
+[source,json]
 ----
  {
    "generated_namespace": "false",
@@ -222,7 +222,7 @@ dovecot-ceph-plugin uses the username as RADOS namespace. In case of public fold
 
 We use https://imapwiki.org/ImapTest[ImapTest] for testing the plugin. The Ceph cluster we used for the first tests runs locally and has been created using _vstart.sh_ (See https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md]). We test the protocols IMAP and POP3. Before you can start the tests you have to fit the environment.
 
-For librmb we use https://github.com/google/googletest[googletest] C++ Framework. Googletest library is added as git submodule you can clone googletest with: git submodule update --init --recursive
+For librmb we use https://github.com/google/googletest[googletest] C++ Framework. Googletest library is added as git submodule you can clone googletest with: `git submodule update --init --recursive`
 
 The configuration assumes a Ceph cluster running locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/doc/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
 
@@ -244,6 +244,7 @@ t100:{PLAIN}t::::::
 
 Script to create the users:
 
+[source,sh]
 ----
 #!/bin/bash
 for i in {1..100}
