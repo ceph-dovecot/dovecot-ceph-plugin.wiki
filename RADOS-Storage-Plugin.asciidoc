@@ -240,8 +240,8 @@ root
 ----
 <1> This namespace contains the mail objects of _username_.
 <2> This namespace contains the mail objects of _public_.
-<3> This namespace contains the indirection objects.
-<4> This object holds the JSON configuration.
+<3> This object holds the JSON configuration.
+<4> This namespace contains the indirection objects.
 <5> This object contains the GUID of the actual namespace for _public_. In this example `9ACDA05123BC4C5D96D3E322AF241CFE`.
 <6> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
 
