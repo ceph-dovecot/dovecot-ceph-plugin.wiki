@@ -67,7 +67,7 @@ The restore process works in the following way.
 . The tool searches for all RADOS objects matching XATTR `M == <Mailbox GUID>` in user namespace (in case no GUID is available, it uses `B == <Mailbox name>`)
 . Found mail objects are added to the newly created index file.
 . The tool tries to find a matching mail record in cache or backup index file (seq, uid) to complete the newly created index entry.
-. The resulting index will only include mails which have a corresponding rados mail object.
+. The resulting index will only include mails which have a corresponding RADOS mail object.
 
 == File System Layout
 
@@ -119,7 +119,7 @@ When running Ceph with default settings, the default cluster name is _ceph_, whi
 
  rbox_cluster_name = ceph
 
-If you do not specify a rados user name, the plugin will use client.admin as the default user name. You can change the username with the rados_user_name option.
+If you do not specify a RADOS user name, the plugin will use client.admin as the default user name. You can change the username with the rados_user_name option.
 
  rados_user_name = client.admin
 
@@ -127,7 +127,7 @@ The following setting defines the RADOS pool used to store the e-mails. The defa
 
  rbox_pool_name = mail_storage
 
-You can specify which dovecot-ceph configuration should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin ceph configuration from a ceph object with this oid. If it fails, it will create a default configuration.
+You can specify which configuration object should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin Ceph configuration from a Ceph object with this oid. If it fails, it will create a default configuration.
 
  rbox_config_obj_name=rbox_cfg
 
@@ -169,7 +169,7 @@ You can specify the namespace where the configuration (user namespace config) wi
 
  rbox_namespace_cfg_ns = rbox_ns_cfg
 
-If rbox_generate_namespace is active, a new ceph object for each user will be created, holding the namespace information.
+If rbox_generate_namespace is active, a new Ceph object for each user will be created, holding the namespace information.
 The name of this object will be <username><rbox_ns_suffix>.
 
  rbox_ns_suffix = _namespace
@@ -184,7 +184,7 @@ It may makes sense to update immutable attributes to keep track of changes. You 
 
  rbox_update_attributes = false
 
-You can define which metadata attributes should be saved as ceph XATTR. See dovecot-plugin readme for metadata details.
+You can define which metadata attributes should be saved as Ceph XATTR. See dovecot-plugin readme for metadata details.
 
  rbox_mail_attributes = MGPORZVBUI
 
@@ -196,7 +196,7 @@ The possible values for rbox_mail_attributes and rbox_updateable_attributes can 
 
 ==== Default JSON configuration
 
-The following shows the default dovecot-ceph plugin configuration.
+The following shows the default librmb configuration. This configuration will be crated if the configuration object in a RADOS pool is missing.
 
 [source,json]
 ----
@@ -212,7 +212,8 @@ The following shows the default dovecot-ceph plugin configuration.
 ----
 ==== Ceph Objectstorage layout
 
-Default ceph tree without namespace indirection
+The RADOS objects that hold the mails are are stored in a per user namespace. The tree based on the default configuration would look like this.
+
 ----
 root
 ├── public                                <1>
@@ -225,8 +226,9 @@ root
 <2> This object holds the JSON configuration.
 <3> This object contains the GUID of the the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
 
-Example ceph tree with namespace indirection, the object rbox_ns_cfg holds the
-mapping of username and generated namespace id.
+If indirect namespaces are configured, to be independent of username changes, the namespace _rbox_ns_cfg_ holds the
+mapping objects that map from username to the generated namespace GUID.
+
 ----    
 root
 ├── 4440BDE7DC844DBC88BBCD3185A038B5      <1>
@@ -247,10 +249,10 @@ root
 
 ==== Shared and Public Folders
 
-To configure shared folder access the acl plugin needs to be activated in the dovecot configuration as usual.
-In the namespace configuration you need to use 'rbox' format as mailbox format. The configuration follows the mdbox configuration so rbox:%%h as location is sufficient.
+To configure shared folder access the ACL plugin needs to be activated in the dovecot configuration as usual.
+In the namespace configuration you need to use _rbox_ format as mailbox format. The configuration follows the mdbox configuration so rbox:%%h as location is sufficient.
 
-dovecot-ceph-plugin uses the username as RADOS namespace. In case of public folder the namespace _public_ is set.
+dovecot-ceph-plugin uses the username as RADOS namespaces. In case of the public folder the namespace _public_ is set.
 
 == Testing
 
