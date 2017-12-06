@@ -214,10 +214,12 @@ The following shows the default dovecot-ceph plugin configuration.
 
 Default ceph tree without namespace indirection
 ----
-   root
-   |-rbox_cfg
-   |-<username>
-     |-4463b919b3b9275a5f3100009c60b9f7
+root
+├── public
+│   └── 78DA8E6FA63746FAB89271CA2AF72BA4
+├── rbox_cfg
+└── <username>
+    └── 4463b919b3b9275a5f3100009c60b9f7
 ----
 Example ceph tree with namespace indirection, the object rbox_ns_cfg holds the
 mapping of username and generated namespace id.
