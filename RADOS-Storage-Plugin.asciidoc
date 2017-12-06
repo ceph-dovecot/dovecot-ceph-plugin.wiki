@@ -210,6 +210,26 @@ The following shows the default dovecot-ceph plugin configuration.
    "rbox_update_attributes": "false"
  }
 ----
+==== Ceph Objectstorage layout
+
+Default ceph tree without namespace indirection
+----
+   root
+   |-rbox_cfg
+   |-<username>
+     |-4463b919b3b9275a5f3100009c60b9f7
+----
+Example ceph tree with namespace indirection, the object rbox_ns_cfg holds the
+mapping of username and generated namespace id.
+----    
+  root
+  |-rbox_cfg
+  |-rbox_ns_cfg
+  | |-<username>_namespace
+  |-56e00f36a2ba275ad00700009c60b9f7
+    |-54e00f36a2ba275ad00700009c60b9f7
+----
+
 
 ==== Shared and Public Folders
 
