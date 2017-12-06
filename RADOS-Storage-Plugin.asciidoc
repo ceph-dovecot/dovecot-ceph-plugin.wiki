@@ -174,7 +174,7 @@ The name of this object will be <username><rbox_ns_suffix>.
 
  ns_suffix = _namespace
 
-For mails which are stored in a public folder, the configured public namespace will be used.
+For mails which are stored in a public folder, the configured public namespace will be used. No suffix will be added to this namespace to avoid collisions with username based namespaces.
 
  rbox_public_namespace = public
 
@@ -192,7 +192,7 @@ Currently, the only immutable metadata attribute which can be updated is the ori
 
  rbox_updateable_attributes = B
 
-The possible values for rbox_mail_attributes and rbox_updateable_attributes can be found under Mail Object Format. For rbox_updateable_attributes currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
+The possible values for rbox_mail_attributes and rbox_updateable_attributes can be found under Mail Object Format. For `rbox_updateable_attributes` currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
 ==== Default JSON configuration
 
@@ -219,7 +219,7 @@ root
 ├── public                                <1>
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
 ├── rbox_cfg                              <2> 
-└── <username>                            <3>
+└── <username>_namespace                  <3>
     └── 4463b919b3b9275a5f3100009c60b9f7
 ----
 <1> This namespace contains the public mail objects.
@@ -237,7 +237,7 @@ root
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
 ├── rbox_cfg                              <3>
 └── rbox_ns_cfg                           <4>
-    ├── public_namespace                  <5>
+    ├── public                            <5>
     └── <username>_namespace              <6>
 ----
 <1> This namespace contains the mail objects of _username_.
