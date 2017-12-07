@@ -14,7 +14,7 @@ The mails are saved directly as RADOS objects. All other data are stored as befo
 
 Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxFormat/Cydir[Cydir] we developed a hybrid storage as Dovecot plugin. The hybrid storage directly uses the librados for storing mails in Ceph objects. The mail objects are immutable and get stored in one RADOS object. Immutable metadata is stored in omap KV and XATTR. The index data is completely managed by Dovecot's lib-index and ends up in CephFS volumes.
 
-Because of the way MUAs access mails, it may be necessary to provide a local cache for mails objects. The cache can be located in the main memory or on local (SSD) storage. However, this optimization is optional and will be implemented only if necessary.
+Because of the way MUAs access mails, it may be necessary to provide a local cache for mail objects. The cache can be located in the main memory or on local (SSD) storage. However, this optimization is optional and will be implemented only if necessary.
 
 The mail objects and CephFS should be placed in different RADOS pools. The mail objects are immutable and require a lot of storage. They would benefit a lot from http://docs.ceph.com/doc/master/architecture/#erasure-coding[erasure coded pools]. The index data required a lot of writing and are placed on an SSD based CephFS pool.
 
@@ -29,8 +29,8 @@ S:: Save Date as https://en.wikipedia.org/wiki/Unix_time[Unix time], _long_ stor
 P:: POP3 UIDL, _string_
 O:: POP3 Order, _unsigned int_ stored as string
 M:: Mailbox GUID, Mailbox GUID as hex string
-Z:: Physical Size, mails physical size in bytes as _uint64_t_ stored as string
-V:: Virtual Size, mails's virtual size in bytes as _uint64_t_ stored as string
+Z:: Physical Size, mail's physical size in bytes as _uint64_t_ stored as string
+V:: Virtual Size, mail's virtual size in bytes as _uint64_t_ stored as string
 U:: Mail UID, _uint32_t_ stored as string
 A:: From Envelope, _string_
 K:: Mail Keywords, _string_ with prefix 'k_'+<keyword_idx>
@@ -71,7 +71,7 @@ The restore process works in the following way.
 
 == File System Layout
 
-The files system layout of rbox is quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Wihtout any special configuration the layout is as follows:
+The file system layout of rbox is quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Wihtout any special configuration the layout is as follows:
 
 `<mail location root>/mailboxes/INBOX/rbox-Mails/dovecot.index*`:: Index files for INBOX
 `<mail location root>/mailboxes/foo/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo"
