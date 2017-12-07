@@ -183,28 +183,28 @@ CAUTION: This is a setting which can only be changed *before* you start storing 
 
 `user_ns`:: You can specify the namespace where the username mapping objects will be saved. The default is `users`.
 
-`user_suffix`:: If `user_mapping` is active, a new Ceph object for each user will be created, holding the namespace information. The name of this object will be <username><user_suffix>. This avoids collisions between system namspaces and username based namespaces. The default is `_u`.
+`user_suffix`:: If `user_mapping` is active, a new Ceph object for each user will be created, holding the namespace information. The name of this object will be <username><user_suffix>. This avoids collisions between system namespaces and username based namespaces. The default is `_u`.
 
 `rbox_public_namespace`:: For mails which are stored in a public folder, the configured public namespace will be used. No suffix will be added to this namespace to avoid collisions with username based namespaces. The default is `public`.
 
 
 ==== Metadata Usage
 
-A mail object stores, besides the mail itself, some immutable or mutable metadata as desribed above. The configuration allows to define which an when the attributes are saved.
+A mail object stores, besides the mail itself, some immutable or mutable metadata as desribed above. The configuration allows to define which and when the attributes are saved.
 
 `rbox_update_attributes`::
-It may makes sense to update attributes after the initial save to keep track of changes. The default is `false`.
+It may make sense to update attributes after the initial save to keep track of changes. The default is `false`.
 
 `rbox_mail_attributes`::
 You can define which metadata attributes should be saved as Ceph XATTR. See <<RADOS Mail Object Format>> for metadata details. The default is `MGPORZVBUI`.
 
 `rbox_updateable_attributes`:: Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index. The default is `B`
 
-The possible values for `rbox_mail_attributes` and r`box_updateable_attributes` can be found under <<RADOS Mail Object Format>>. For `rbox_updateable_attributes` currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
+The possible values for `rbox_mail_attributes` and `rbox_updateable_attributes` can be found under <<RADOS Mail Object Format>>. For `rbox_updateable_attributes` currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
 
 ==== Ceph Object and Namespace Layout
 
-The RADOS objects that hold the mails are are stored in a per user namespace. The tree based on the default configuration would look like this.
+The RADOS objects that hold the mails are stored in a per user namespace. The tree based on the default configuration would look like this.
 
 ----
 root
@@ -216,7 +216,7 @@ root
 ----
 <1> This namespace contains the public mail objects.
 <2> This object holds the JSON configuration.
-<3> This object contains the GUID of the the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
+<3> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
 
 If indirect namespaces are configured, to be independent of username changes, the namespace _rbox_ns_cfg_ holds the
 mapping objects that map from username to the generated namespace GUID.
