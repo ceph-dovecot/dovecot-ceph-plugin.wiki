@@ -32,12 +32,12 @@ Example:
 
 === Search for e-mails
 
- rmb [-p <mail_storage>] -N <username> ls Metadata >|<|= value
+ rmb [-p <mail_storage>] -N <username> ls Metadata >|<|= value [-obj <rbox_cfg>]
 
 Example:
 
    Search e-mails received after 2017-11-22 13:40
-   rmb [-p mail_storage] -N ls R>"2017-11-22 13:40" [-obj <rbox_cfg>]
+   rmb -N t ls R>"2017-11-22 13:40" 
 
 === Download e-mails
 
