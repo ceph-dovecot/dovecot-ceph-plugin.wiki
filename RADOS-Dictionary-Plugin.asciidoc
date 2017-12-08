@@ -55,7 +55,7 @@ The plugin uses the default way for Ceph configuration described in http://docs.
 
 The source directory src/dict-rados contains a test application named test-*. They use the configuration in the same directory.
 
-The configuration assumes a Ceph cluster running locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/doc/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
+The configuration assumes a Ceph cluster running locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/docs/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
 
     ../src/vstart.sh -X -n -l
 
