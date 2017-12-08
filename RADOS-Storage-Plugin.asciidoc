@@ -252,7 +252,7 @@ We use https://imapwiki.org/ImapTest[ImapTest] for testing the plugin. The Ceph 
 
 For librmb we use https://github.com/google/googletest[googletest] C++ Framework. Googletest library is added as git submodule you can clone googletest with: `git submodule update --init --recursive`
 
-The configuration assumes a Ceph cluster running locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/doc/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
+The configuration assumes a Ceph cluster running locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/docs/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
 
     ../src/vstart.sh -X -n -l
 
