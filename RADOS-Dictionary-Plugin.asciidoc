@@ -42,7 +42,7 @@ dict_cfg_object_name:: The dovecot-ceph plugin json configuration object name, d
 All key/values are be stored in OMAP key/values of the object <oid>.
 
 === Ceph
-The plugin uses the default way for Ceph configuration described in http://docs.ceph.com/doc/master/rados/api/librados-intro/#step-2-configuring-a-cluster-handle[Step 2: Configuring a Cluster Handle]:
+The plugin uses the default way for Ceph configuration described in http://docs.ceph.com/docs/master/rados/api/librados-intro/#step-2-configuring-a-cluster-handle[Step 2: Configuring a Cluster Handle]:
 
 1. `rados_conf_parse_env()`: Evaluate the CEPH_ARGS environment variable.
 2. `rados_conf_read_file()`: Search the default locations, and the first found is used. The locations are:
