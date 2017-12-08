@@ -16,7 +16,7 @@ Based on the code of the Dovecot storage format http://wiki.dovecot.org/MailboxF
 
 Because of the way MUAs access mails, it may be necessary to provide a local cache for mail objects. The cache can be located in the main memory or on local (SSD) storage. However, this optimization is optional and will be implemented only if necessary.
 
-The mail objects and CephFS should be placed in different RADOS pools. The mail objects are immutable and require a lot of storage. They would benefit a lot from http://docs.ceph.com/doc/master/architecture/#erasure-coding[erasure coded pools]. The index data required a lot of writing and are placed on an SSD based CephFS pool.
+The mail objects and CephFS should be placed in different RADOS pools. The mail objects are immutable and require a lot of storage. They would benefit a lot from http://docs.ceph.com/docs/master/architecture/#erasure-coding[erasure coded pools]. The index data required a lot of writing and are placed on an SSD based CephFS pool.
 
 == RADOS Mail Object Format
 
