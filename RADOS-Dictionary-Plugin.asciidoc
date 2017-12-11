@@ -11,10 +11,12 @@ endif::[]
 == Overview
 The Dovecot dictionaries are a good candidate to be implemented using the Ceph omap key/value store. They are a building block to enable a Dovecot, which runs exclusively on Ceph.
 
-Dovecot uses two namespaces for dictionary keys.
+Dovecot uses two namespaces for dictionary keys. 
 
-`shared/<key>`:: These are shared entries. These keys will be stored in a RADOS object named _<oid>/shared_. <key> will be used as omap key as given.
-`priv/<key>`:: These are private entries for a user. These keys will be stored in a RADOS object named _<oid>/<username>_. <key> will be used as omap key as given.
+`public`:: These are shared entries. These keys will be stored in a RADOS object named _<oid>_. <public> will be used as omap key as given.
+`username+<user_suffix>`:: These are private entries for a user. These keys will be stored in a RADOS object named _<oid>_. <username+user_suffix> will be used as omap key as given.:
+
+The dictionary plugin also supports namespace indirection, like it is described in RADOS Storage Plugin chapter Namespace Usage.
 
 == Configuration
 
