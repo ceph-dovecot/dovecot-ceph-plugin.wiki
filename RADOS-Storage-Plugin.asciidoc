@@ -33,9 +33,20 @@ Z:: Physical Size, mail's physical size in bytes as _uint64_t_ stored as string
 V:: Virtual Size, mail's virtual size in bytes as _uint64_t_ stored as string
 U:: Mail UID, _uint32_t_ stored as string
 A:: From Envelope, _string_
-K:: Mail Keywords, mail keywords are stored as Ceph omap key/value _string_/_string_. Keys have the format 'k_'+<keyword_idx>
+K:: Mail Keywords, the default handling of keywords follows the mdbox storage plugin. But it is possible to store the keyword index as ceph omap key/value _string_/_string_ directly at the object. Keys have the format 'k_'+<keyword_idx> the value is the <keyword_idx>.
 F:: Mail Flags, _string_ as hex with leading 0x
-
+[width="15%"]
+|=======
+|FLAG |HEX
+|MAIL_ANSWERED | 0x01
+|MAIL_FLAGGED | 0x02 
+|MAIL_DELETED | 0x04
+|MAIL_SEEN | 0x08
+|MAIL_DRAFT |0x10
+|MAIL_RECENT | 0x20
+|MAIL_FLAGS_MASK |0x3f
+|MAIL_FLAGS_NONRECENT | (MAIL_FLAGS_MASK ^ MAIL_RECENT)
+|=======
 All writable attributes like flags or keywords are stored in Dovecot index files only.
 
 The mail objects are addressed using a UUID in hex as OID for each mail. This OID is stored in the Dovecot index data as an obox extension record. The extension record is compatible to the obox format and can be inspected using `doveadm dump <path-to-mailbox>`:
