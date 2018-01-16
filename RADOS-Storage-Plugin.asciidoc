@@ -177,7 +177,7 @@ The following shows the default librmb configuration. This configuration will be
    "user_ns": "users",
    "user_suffix": "_u",
    "rbox_public_namespace": "public",
-   "rbox_mail_attributes": "MGPORZVBUIK",
+   "rbox_mail_attributes": "MGPORZVBUI",
    "rbox_updateable_attributes": "B",
    "rbox_update_attributes": "false"
  }
