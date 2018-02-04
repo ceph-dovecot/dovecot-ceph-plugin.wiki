@@ -223,32 +223,34 @@ root
 │   └── 78DA8E6FA63746FAB89271CA2AF72BA4
 ├── rmb_cfg                               <2>
 └── <username>_u                          <3>
-    └── 4463b919b3b9275a5f3100009c60b9f7
+    └── 4463b919b3b9275a5f3100009c60b9f7. <4>
 ----
 <1> This namespace contains the public mail objects.
 <2> This object holds the JSON configuration.
-<3> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
+<3> This namespace contains the objects for _username_.
+<4> A mail object.
 
-If indirect namespaces are configured, to be independent of username changes, the namespace _rbox_ns_cfg_ holds the
-mapping objects that map from username to the generated namespace GUID.
+If indirect namespaces are configured, to be independent of username changes, the namespace _rbox_ns_cfg_ holds the mapping objects that map from username to the generated namespace GUID.
 
 ----    
 root
 ├── 4440BDE7DC844DBC88BBCD3185A038B5      <1>
-│   └── 4463b919b3b9275a5f3100009c60b9f7
-├── 9ACDA05123BC4C5D96D3E322AF241CFE      <2>
-│   └── 78DA8E6FA63746FAB89271CA2AF72BA4
-├── rmb_cfg                               <3>
-└── user                                  <4>
-    ├── public                            <5>
-    └── <username>_u                      <6>
+│   └── 4463b919b3b9275a5f3100009c60b9f7. <2>
+├── 9ACDA05123BC4C5D96D3E322AF241CFE      <3>
+│   └── 78DA8E6FA63746FAB89271CA2AF72BA4. <4>
+├── rmb_cfg                               <5>
+└── user                                  <6>
+    ├── public                            <7>
+    └── <username>_u                      <8>
 ----
 <1> This namespace contains the mail objects of _username_.
-<2> This namespace contains the mail objects of _public_.
-<3> This object holds the JSON configuration.
-<4> This namespace contains the indirection objects.
-<5> This object contains the GUID of the actual namespace for _public_. In this example `9ACDA05123BC4C5D96D3E322AF241CFE`.
-<6> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
+<2> A mail object.
+<3> This namespace contains the mail objects of _public_.
+<4> A mail object.
+<5> This object holds the JSON configuration.
+<6> This namespace contains the indirection objects.
+<7> This object contains the GUID of the actual namespace for _public_. In this example `9ACDA05123BC4C5D96D3E322AF241CFE`.
+<8> This object contains the GUID of the actual namespace for _username_. In this example `4440BDE7DC844DBC88BBCD3185A038B5`.
 
 ==== Shared and Public Folders
 
