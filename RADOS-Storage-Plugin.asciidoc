@@ -179,7 +179,9 @@ The following shows the default librmb configuration. This configuration will be
    "rbox_public_namespace": "public",
    "rbox_mail_attributes": "MGPORZVBUI",
    "rbox_updateable_attributes": "B",
-   "rbox_update_attributes": "false"
+   "rbox_update_attributes": "false",
+   "rbox_metadata_storage": "default",
+   "rbox_storage_metadata_attr": "ima"
  }
 ----
 
@@ -209,9 +211,13 @@ It may make sense to update attributes after the initial save to keep track of c
 `rbox_mail_attributes`::
 You can define which metadata attributes should be saved as Ceph XATTR. See <<RADOS Mail Object Format>> for metadata details. The default is `MGPORZVBUI`.
 
-`rbox_updateable_attributes`:: Currently, the only immutable metadata attribute which can be updated is the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail. This information may be helpful when rebuilding a lost index. The default is `B`
+`rbox_updateable_attributes`:: Defines the metadata attributes which can be updated. For example the original mailbox 'B' metadata attribute to keep track of the mailbox name of a mail when copying. This information may be helpful when rebuilding a lost index. The default is `B`
 
 The possible values for `rbox_mail_attributes` and `rbox_updateable_attributes` can be found under <<RADOS Mail Object Format>>. For `rbox_updateable_attributes` currently only RBOX_METADATA_ORIG_MAILBOX (B) is supported.
+
+`rbox_metadata_storage`:: To reduce the amount of metadata xattributes, it makes sense to save all immutable attributes to a single xattribute. The default value is `default` which means every metadata attribute is saved as a single xattribute. You can set the value to `ima` if you want to save all attributes not defined in `rbox_updateable_attributes` in a single json formatted xattribute. 
+
+`rbox_storage_metadata_attr`:: Defines the xattribute name used by `rbox_metadata_storage=ima`. The default is `ima` 
 
 ==== Ceph Object and Namespace Layout
 
