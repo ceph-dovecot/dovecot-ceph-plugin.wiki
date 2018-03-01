@@ -140,7 +140,7 @@ The following setting defines the RADOS pool used to store the e-mails. The defa
 
 You can specify which configuration object should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin Ceph configuration from a Ceph object with this oid. If it fails, it will create a default configuration.
 
- rbox_config_obj_name=rmb_cfg
+ rbox_config_obj_name=rbox_cfg
 
 All this can be configured in the plugin section in `90-plugin.conf`:
 
@@ -149,7 +149,7 @@ plugin {
   rbox_cluster_name = ceph
   rbox_user_name = client.admin
   rbox_pool_name = mail_storage
-  rbox_config_obj_name = rmb_cfg
+  rbox_config_obj_name = rbox_cfg
 }
 ----
 
