@@ -14,7 +14,7 @@ The tool gives you access to the ceph mail storage.
 
 === List users mailboxes
 
-  rmb -N <username> ls mb [-obj <rbox_cfg>]
+  rmb -N <username> ls mb [-o <rbox_cfg>]
 
 Example:
 
@@ -23,7 +23,7 @@ Example:
 
 === List all user's e-mails
 
- rmb [-p <mail_storage>] -N <username> ls - sort uid|recv_date|save_date|phy_size [-obj <rbox_cfg>]
+ rmb [-p <mail_storage>] -N <username> ls - sort uid|recv_date|save_date|phy_size [-o <rbox_cfg>]
 
 Example:
 
@@ -32,7 +32,7 @@ Example:
 
 === Search for e-mails
 
- rmb [-p <mail_storage>] -N <username> ls Metadata >|<|= value [-obj <rbox_cfg>]
+ rmb [-p <mail_storage>] -N <username> ls Metadata >|<|= value [-o <rbox_cfg>]
 
 Example:
 
@@ -43,7 +43,7 @@ Example:
 
 It is possible to download user e-mails to disk, by replacing _ls_ with _get_:
 
- rmb [-p <mail_storage>] -N <username> get - -O <dir> [-obj <rbox_cfg>]
+ rmb [-p <mail_storage>] -N <username> get - -O <dir> [-o <rbox_cfg>]
 
 Example:
 
@@ -52,51 +52,51 @@ Example:
 
 === Update e-mail metadata
 
- rmb [-p <mail_storage>] -N <username> set <oid> <Metadata> <value> [-obj <rbox_cfg>]
+ rmb [-p <mail_storage>] -N <username> set <oid> <Metadata> <value> [-o <rbox_cfg>]
 
 Example:
 
     Set UID of e-mail object 00109203d4d61f5a0c7600009c60bf7 to 1
-    rmb -N t set 00109203d4d61f5a0c7600009c60bf7 U 1
+    rmb -N t set G 00109203d4d61f5a0c7600009c60bf7 U 1
 
 === Changing dovecot-ceph-plugin configuration
 ==== Create new default configuration
 
- rmb -cfg -C [-obj <rbox_cfg>] 
+ rmb cfg create [-o <rbox_cfg>] 
 
 Example:
 
   Create new default configuration with the default name rbox_cfg
-  rmb -cfg -C 
+  rmb cfg create
 
 ==== Show current dovecot-ceph-plugin configuration
 
- rmb -cfg ls - [-obj <rbox_cfg>]
+ rmb cfg show [-o <rbox_cfg>]
 
 Example:
 
   Print configuration
-  rmb -cfg ls -
+  rmb cfg show
 
 === Update dovecot-ceph configuration
 
- rmb -cfg [-obj <rbox_cfg>] <key>=<value> --yes-i-really-really-mean-it
+ rmb cfg update <key>=<value> [-o <rbox_cfg>] --yes-i-really-really-mean-it
 
 Example:
 
    Set the value of generated_namespaces to true
-   rmb -cfg generated_namespaces=true --yes-i-really-really-mean-it
+   rmb cfg update generated_namespaces=true --yes-i-really-really-mean-it
 
 WARNING: Changing values in the dovecot-ceph configuration should be done before
          storing e-mails in ceph. Otherwise there will be problems accessing old mails.
 
 === Delete e-mail object
 
- rmb -N <username> -D <oid> --yes-i-really-really-mean-it
+ rmb -N <username> delete <oid> --yes-i-really-really-mean-it
 
 Example:
 
- rmb -N t -D 00109203d4d61f5a0c7600009c60bf7 --yes-i-really-really-mean-it
+ rmb -N t delete 00109203d4d61f5a0c7600009c60bf7 --yes-i-really-really-mean-it
 
 
 WARNING: Deleting an e-mail object will not notify dovecot about the deletion, 
@@ -106,13 +106,13 @@ WARNING: Deleting an e-mail object will not notify dovecot about the deletion,
 === Rename a user
 
  Renaming a user is only available if the config option generated-namespace is set to true. 
- rmb -N <username> -R <username> --yes-i-really-really-mean-it
+ rmb -N <username> rename <username> --yes-i-really-really-mean-it
 
 Example:
 
  The following example renames the user t to t2. Effectively it renames 
  the namespace configuration object from user t to t2.  
- rmb -N t -R t2 --yes-i-really-really-mean-it
+ rmb -N t rename t2 --yes-i-really-really-mean-it
 
 === Getting help
 
