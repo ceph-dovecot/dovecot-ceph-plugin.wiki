@@ -142,6 +142,11 @@ You can specify which configuration object should be used by the dovecot-ceph-pl
 
  rbox_config_obj_name=rbox_cfg
 
+If you are using the cephfs filesystem to store index and cache files, you may end up with a ghost mailbox INBOX.INBOX. This is due to a heuristic used in dovecot to detect if a certain mailbox has children. The posix standard defines the existence of hardlinks ‘.’ and ‘..’ in a empty directory as optional. Cephfs does not create the ‘..’ hardlink and the dovecot heuristic wrongly assumes INBOX has children. There is a ceph fix available (ceph/ceph#21652). Setting the following configuration to true will prevent that dovecot interprets directories with hardlinks < 2 as directories with subdirectories.
+
+  rbox_bugfix_cephfs_21652=true|false
+
+
 All this can be configured in the plugin section in `90-plugin.conf`:
 
 ----
@@ -150,6 +155,7 @@ plugin {
   rbox_user_name = client.admin
   rbox_pool_name = mail_storage
   rbox_config_obj_name = rbox_cfg
+  rbox_bugfix_cephfs_21652 = false
 }
 ----
 
