@@ -130,9 +130,9 @@ When running Ceph with default settings, the default cluster name is _ceph_, whi
 
  rbox_cluster_name = ceph
 
-If you do not specify a RADOS user name, the plugin will use client.admin as the default user name. You can change the username with the rbox_user_name option.
+If you do not specify a RADOS user name, the plugin will use client.admin as the default user name. You can change the username with the rados_user_name option.
 
- rbox_user_name = client.admin
+ rados_user_name = client.admin
 
 The following setting defines the RADOS pool used to store the e-mails. The default is _mail_storage_. If the pool is missing, it will be created.
 
@@ -152,9 +152,9 @@ All this can be configured in the plugin section in `90-plugin.conf`:
 ----
 plugin {
   rbox_cluster_name = ceph
-  rbox_user_name = client.admin
+  rados_user_name = client.admin
   rbox_pool_name = mail_storage
-  rbox_config_obj_name = rbox_cfg
+  rbox_cfg_object_name = rbox_cfg
   rbox_bugfix_cephfs_21652 = false
 }
 ----
