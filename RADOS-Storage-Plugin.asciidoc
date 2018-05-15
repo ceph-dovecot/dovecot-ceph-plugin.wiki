@@ -118,7 +118,7 @@ The optional parameters of the mailbox location specification that differ for rb
   * `fs`: **The default used by rbox**
   * `index`: Uses mailbox GUIDs as the directory names. The mapping between mailbox names and GUIDs exists in dovecot.list.index* files.
 `DIRNAME`:: specifies the directory name used in mailbox directories to store the mailbox files. With rbox the default is "rbox-Mails/". Note that this directory is used only for the mail directory not for index/control directories (but see below).
-`ALT`:: specifies the Alternate storage path for dbox formats. **Not yet supported for rbox.**
+`ALT`:: specifies the alternate storage pool for mail objects.
 
 All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ can be applied. Add for example to `10-mail.conf`:
 
