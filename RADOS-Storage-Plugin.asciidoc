@@ -147,6 +147,10 @@ If you are using the cephfs filesystem to store index and cache files, you may e
 
   rbox_bugfix_cephfs_21652=true|false
 
+You can instruct the plugin to log all objects written to the object store (save, copy, move) in a separate logfile. The logentry contains the operation (save, copy, move), pool name, namespace and oid. This information is sufficient to identify the mail object to e.g. manually cleanup a broken backup restore.
+Furthermore is it possible to pass this file to the rmb tool, which takes care of the cleanup.
+
+  rados_save_log=full path to the log file
 
 All this can be configured in the plugin section in `90-plugin.conf`:
 
@@ -157,6 +161,7 @@ plugin {
   rbox_pool_name = mail_storage
   rbox_cfg_object_name = rbox_cfg
   rbox_bugfix_cephfs_21652 = false
+  rados_save_log = /var/mail/rbox/save_file.log
 }
 ----
 
