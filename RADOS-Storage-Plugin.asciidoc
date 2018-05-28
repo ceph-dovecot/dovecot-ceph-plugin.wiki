@@ -32,6 +32,7 @@ M:: Mailbox GUID, Mailbox GUID as hex string
 Z:: Physical Size, mail's physical size in bytes as _uint64_t_ stored as string
 V:: Virtual Size, mail's virtual size in bytes as _uint64_t_ stored as string
 U:: Mail UID, _uint32_t_ stored as string
+B:: Original mailbox name
 A:: From Envelope, _string_
 K:: Mail Keywords, the default handling of keywords follows the mdbox storage plugin. But it is possible to store the keyword index as ceph omap key/value _string_/_string_ directly at the object. Keys have the format 'k_'+<keyword_idx> the value is the <keyword_idx>.
 F:: Mail Flags, _string_ as hex with leading 0x
