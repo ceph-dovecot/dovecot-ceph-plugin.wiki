@@ -62,29 +62,29 @@ for the possible arguments and their meaning have a look at the rmb cli page.
 ## Commands
 
 **check indices**
-  
-    doveadm rmb specific command, system will check if there are objects in rados which are not in the index files, 
-    and vice versa. this is a costly operation, because we are scanning the object storage namespace of a user.
+
+doveadm rmb specific command, system will check if there are objects in rados which are not in the index files, 
+and vice versa. this is a costly operation, because we are scanning the object storage namespace of a user.
 
 **config create |show |update**
 
-   allows the creation of the dovecot plugin ceph configuration, for details see rmb cli documentation.
+allows the creation of the dovecot plugin ceph configuration, for details see rmb cli documentation.
  
 **delete oid**
    
-   deletes the obejct with given oid from objectstore, this command will not ask for confirmation!
+deletes the obejct with given oid from objectstore, this command will not ask for confirmation!
 
 **ls -|key=value**
    
-   list objects in rados storage. For more information have a look at rmb cli documentation.
+list objects in rados storage. For more information have a look at rmb cli documentation.
 
 **get -|key=value**
 
-   allows the download of objects from rados storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use doveadm backup.
+allows the download of objects from rados storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use doveadm backup.
 
 **set oid key=value**
 
-   allows the update of metadata attributes. See rmb cli documentation for details.
+allows the update of metadata attributes. See rmb cli documentation for details.
 
 **ls mb**
    
