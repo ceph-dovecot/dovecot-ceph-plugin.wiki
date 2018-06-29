@@ -90,7 +90,7 @@ for the possible arguments and their meaning have a look at the rmb cli page.
    
    displays the user mailboxes with some stats. This command does not use the index files, it scans the object storage.
 
-**lspools **
+**lspools**
    
    list all storage pools.
 
