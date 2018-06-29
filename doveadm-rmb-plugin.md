@@ -9,17 +9,17 @@ doveadm [-Dv] [-f formatter] **rmb** command [command_options] [command_argument
 
 ## Description
 
-**doveadm rmb** is the dovecot ceph storage plugin administration utiltiy, basically it wraps the rmb tool commands, but also provides access to the index management of dovecot. Execute doveadm rmb for a command usage listing.
+**doveadm rmb** is the dovecot ceph storage plugin administration utiltiy, basically it wraps the [rmb cli](https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI) commands, but also provides access to the index management of dovecot. Execute doveadm rmb for a command usage listing.
 
 ## Options
 
   -D
 
-    Enables verbosity and debug messages.
+Enables verbosity and debug messages.
 
 -f formatter
 
-    Specifies the formatter for formatting the output. Supported formatters are:
+Specifies the formatter for formatting the output. Supported formatters are:
 
     **flow**
 
@@ -34,10 +34,11 @@ doveadm [-Dv] [-f formatter] **rmb** command [command_options] [command_argument
 
 -o setting=value
 
-    Overrides the configuration setting from /etc/dovecot/dovecot.conf and from the userdb with the given value. In 
-    order to override multiple settings, the -o option may be specified multiple times.
+Overrides the configuration setting from /etc/dovecot/dovecot.conf and from the userdb with the given value. In 
+order to override multiple settings, the -o option may be specified multiple times.
+
 -v 
-    Enables verbosity, including progress counter.
+Enables verbosity, including progress counter.
 
 Command specific options:
 
@@ -68,7 +69,7 @@ and vice versa. this is a costly operation, because we are scanning the object s
 
 **config create |show |update**
 
-allows the creation of the dovecot plugin ceph configuration, for details see rmb cli documentation.
+allows the creation of the dovecot plugin ceph configuration, for details see [rmb cli](https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI) documentation.
  
 **delete oid**
    
@@ -76,7 +77,7 @@ deletes the obejct with given oid from objectstore, this command will not ask fo
 
 **ls -|key=value**
    
-list objects in rados storage. For more information have a look at rmb cli documentation.
+list objects in rados storage. For more information have a look at [rmb cli](https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI) documentation.
 
 **get -|key=value**
 
@@ -84,7 +85,7 @@ allows the download of objects from rados storage to a local directory. The comm
 
 **set oid key=value**
 
-allows the update of metadata attributes. See rmb cli documentation for details.
+allows the update of metadata attributes. See [rmb cli](https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI) documentation for details.
 
 **ls mb**
    
@@ -104,7 +105,7 @@ allows the update of metadata attributes. See rmb cli documentation for details.
 
 **save_log <filename>**
 
-   used to clean up all objects given in save_log. For more information, have a look at rmb cli documentation
+   used to clean up all objects given in save_log. For more information, have a look at [rmb cli](https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI) documentation
    and dovecot configuration.
 
 
