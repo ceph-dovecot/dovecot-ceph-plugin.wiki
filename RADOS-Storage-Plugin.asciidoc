@@ -152,7 +152,13 @@ Furthermore is it possible to pass this file to the rmb tool, which takes care o
 
   rados_save_log=full path to the log file
 
+If you are using indirect namespaces, the regular doveadm mailbox delete command does not cleanup the user namespace mapping object. To enable automatic deletion, you can set rados_check_empty_mailboxes to true. In this case the indirect namespace mapping object will be deleted after the last mailbox of a user is deleted. The setting operates, by summing up all emails in all user mailboxes. When deleting a mailbox and the total number of e-mails in all user mailboxes is 0 after deletion, the mapping object will be deleted. Alternatively you can also use the doveadm rmb mailbox delete command.
+
+  rados_check_empty_mailboxes=true|false
+
+
 All this can be configured in the plugin section in `90-plugin.conf`:
+
 
 ----
 plugin {
@@ -162,6 +168,7 @@ plugin {
   rbox_cfg_object_name = rbox_cfg
   rbox_bugfix_cephfs_21652 = false
   rados_save_log = /var/mail/rbox/save_file.log
+  rados_check_empty_mailboxes= false
 }
 ----
 
@@ -204,7 +211,7 @@ For each user a GUID will be generated and used as RADOS namespace. The mapping 
  
 CAUTION: This is a setting which can only be changed *before* you start storing e-mails. This means, if you already have e-mails stored with `user_mapping=false` and change this value to `true`, the old e-mails are no longer accessible and vice versa.
 
-`user_mapping`:: Enable username mapping. The default is `false`.
+`user_mapping`:: Enable username mapping. The default is `false`. See rados_check_empty_mailboxes option.
 
 `user_ns`:: You can specify the namespace where the username mapping objects will be saved. The default is `users`.
 
