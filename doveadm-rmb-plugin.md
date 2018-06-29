@@ -96,7 +96,7 @@ allows the update of metadata attributes. See rmb cli documentation for details.
 
 **mailbox delete**
 
-   This command wraps the doveadm mailbox delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
+   This command wraps the [doveadm mailbox](https://wiki2.dovecot.org/Tools/Doveadm/Mailbox) delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
 
 **rename**
 
