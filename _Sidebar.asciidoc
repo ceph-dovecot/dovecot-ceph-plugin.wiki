@@ -2,5 +2,5 @@
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin[RADOS Storage Plugin]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Dictionary-Plugin[RADOS Dictionary Plugin]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[RMB CLI]
-* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/doveadm-rmb-plugin[doveadm plugin]
+* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/doveadm-rmb-plugin[doveadm rmb plugin]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/docker-test-environment[Docker test environment]
