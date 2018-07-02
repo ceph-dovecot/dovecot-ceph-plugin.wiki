@@ -105,12 +105,14 @@ The mail messages itself are stored in RADOS objects.
 
 == Configuration
 === Dovecot - 10-mail.conf
+==== mail_plugins 
 To load the plugin, add _storage_rbox_ to the list of mail plugins to be loaded. There are several ways to do this. Add for example the plugin in `10-mail.conf` to _mail_plugins_.
 
  mail_plugins = $mail_plugins storage_rbox
 
 To enable or disable the plugin per user, you can make your userdb return mail_plugins as an extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
 
+==== mail_location
 Add the plugin to `10-mail.conf` as _mail_location_. The name of the mailbox format is `rbox`. See http://wiki.dovecot.org/MailLocation[Mail location] for details.
 Because the index management of Dovecot is used, the description of _path_ and a lot of the optional parameters are valid for rbox, too.
 
