@@ -37,40 +37,29 @@ For the possible arguments and their meaning have a look at the https://github.c
 
 ## Commands
 
-check indices::
-  doveadm rmb specific command, system will check if there are objects in rados which are not in the index files, 
-and vice versa. this is a costly operation, because we are scanning the object storage namespace of a user.
+check indices:: doveadm rmb specific command, system will check if there are objects in rados which are not in the index files, and vice versa. 
+WARNING: This is a costly operation, because we are scanning the object storage namespace of a user.
 
-config create |show |update::
-  allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
+config create |show |update:: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
  
-delete oid:: 
-  deletes the obejct with given oid from objectstore, this command will not ask for confirmation!
+delete oid:: Deletes the obejct with given oid from objectstore, this command will not ask for confirmation!
 
-ls -|key=value::
-  list objects in rados storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
+ls -|key=value:: List objects in rados storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
 
-get -|key=value::
-  allows the download of objects from rados storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use doveadm backup.
+get -|key=value:: Allows the download of objects from rados storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use doveadm backup.
 
-set oid key=value::
-  allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
+set oid key=value:: Allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
 
-ls mb:: 
-   displays the user mailboxes with some stats. This command does not use the index files, it scans the object storage.
+ls mb:: Displays the user mailboxes with some stats. 
+WARNING: This command does not use the index files, it scans the object storage.
 
-lspools::
-   list all storage pools.
+lspools:: List all storage pools.
 
-mailbox delete::
-   This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
+mailbox delete:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
 
-rename::
-   allows the renaming of a user, if namespace indirection is active.
+rename:: Allows the renaming of a user, if namespace indirection is active.
 
-save_log <filename>::
-   used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation
-   and dovecot configuration.
+save_log <filename>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation and dovecot configuration.
 
 
  
