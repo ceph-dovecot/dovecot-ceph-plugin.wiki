@@ -127,38 +127,44 @@ All https://wiki2.dovecot.org/Variables[Dovecot variables] for _mail_location_ c
 
 === Dovecot - 90-plugin.conf
 
+==== rbox_cluster_name
 When running Ceph with default settings, the default cluster name is _ceph_, which means you would save your Ceph configuration file with the file name ceph.conf in the `/etc/ceph/` default directory. When you are running several clusters you may need to change this value.
 
  rbox_cluster_name = ceph
 
+==== rados_user_name 
 If you do not specify a RADOS user name, the plugin will use client.admin as the default user name. You can change the username with the rados_user_name option.
 
  rados_user_name = client.admin
 
+==== rbox_pool_name
 The following setting defines the RADOS pool used to store the e-mails. The default is _mail_storage_. If the pool is missing, it will be created.
 
  rbox_pool_name = mail_storage
 
+==== rbox_config_obj_name
 You can specify which configuration object should be used by the dovecot-ceph-plugin. The plugin will try to read the plugin Ceph configuration from a Ceph object with this oid. If it fails, it will create a default configuration.
 
  rbox_config_obj_name=rbox_cfg
 
+==== rbox_bugfix_cephfs_21652 
 If you are using the cephfs filesystem to store index and cache files, you may end up with a ghost mailbox INBOX.INBOX. This is due to a heuristic used in dovecot to detect if a certain mailbox has children. The posix standard defines the existence of hardlinks ‘.’ and ‘..’ in a empty directory as optional. Cephfs does not create the ‘..’ hardlink and the dovecot heuristic wrongly assumes INBOX has children. There is a ceph fix available (ceph/ceph#21652). Setting the following configuration to true will prevent that dovecot interprets directories with hardlinks < 2 as directories with subdirectories.
 
   rbox_bugfix_cephfs_21652=true|false
 
+==== rados_save_log 
 You can instruct the plugin to log all objects written to the object store (save, copy, move) in a separate logfile. The logentry contains the operation (save, copy, move), pool name, namespace and oid. This information is sufficient to identify the mail object to e.g. manually cleanup a broken backup restore.
 Furthermore is it possible to pass this file to the rmb tool, which takes care of the cleanup.
 
   rados_save_log=full path to the log file
 
+==== rados_check_empty_mailboxes 
 If you are using indirect namespaces, the regular doveadm mailbox delete command does not cleanup the user namespace mapping object. To enable automatic deletion, you can set rados_check_empty_mailboxes to true. In this case the indirect namespace mapping object will be deleted after the last mailbox of a user is deleted. The setting operates, by summing up all emails in all user mailboxes. When deleting a mailbox and the total number of e-mails in all user mailboxes is 0 after deletion, the mapping object will be deleted. Alternatively you can also use the doveadm rmb mailbox delete command.
 
   rados_check_empty_mailboxes=true|false
 
-
+==== Example
 All this can be configured in the plugin section in `90-plugin.conf`:
-
 
 ----
 plugin {
