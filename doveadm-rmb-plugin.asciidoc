@@ -61,5 +61,6 @@ rename:: Allows the renaming of a user, if namespace indirection is active.
 
 save_log <filename>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation and dovecot configuration.
 
+## Example
 
  
