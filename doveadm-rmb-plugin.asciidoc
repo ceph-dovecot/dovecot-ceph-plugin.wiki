@@ -24,8 +24,8 @@ doveadm [-Dv] [-f formatter] **rmb** command [command_options] [command_argument
 -D:: Enables verbosity and debug messages.
 -f formatter:: Specifies the formatter for formatting the output. Supported formatters are:
 
-flow::: Prints each line with key=value pairs
-pager::: Prints each key value pair on its own line and separates records with from feed character.
+flow::: Prints each line with _key=value_ pairs
+pager::: Prints each _key: value_ pair on its own line and separates records with from feed character.
 table::: Prints a table header fallowed by adjusted value lines
 
 -o setting=value:: Overrides the configuration setting from _/etc/dovecot/dovecot.conf_ and from the userdb with the given value. In order to override multiple settings, the -o option may be specified multiple times.
