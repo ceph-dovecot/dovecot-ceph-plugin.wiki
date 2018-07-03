@@ -28,7 +28,7 @@ flow::: Prints each line with key=value pairs
 pager::: Prints each key value pair on its own line and separates records with from feed character.
 table::: Prints a table header fallowed by adjusted value lines
 
--o setting=value:: Overrides the configuration setting from /etc/dovecot/dovecot.conf and from the userdb with the given value. In order to override multiple settings, the -o option may be specified multiple times.
+-o setting=value:: Overrides the configuration setting from _/etc/dovecot/dovecot.conf_ and from the userdb with the given value. In order to override multiple settings, the -o option may be specified multiple times.
 
 -v:: Enables verbosity, including progress counter.
 
