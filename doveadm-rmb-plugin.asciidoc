@@ -68,7 +68,14 @@ mailbox delete:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/
 rename:: Allows the renaming of a user, if namespace indirection is active.
 
 save_log <filename>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
+The `save_log` will be recorded by the rbox storage if request by configuration. It contains information RADOS object creation and manipulation. The `save_log` has three command types: save, copy and move. 
+During `save_log` replay the recorded operations will be reverted as much as possible:
+
+save::: Objects will be deleted
+copy::: Objects will be deleted
+move::: The rbox plugin does not change the mail object when it is moved between the user's mailboxes. It only creates a new index entry and removes the old. The doveadm save_log command will restore the original index entry for the moved mail.
 
 ## Example
 
- 
+.Delete mail objects with doveadm rmb and save_log with re-creation of moved index entries:
+ doveadm rmb save_log /path/to/save_log
