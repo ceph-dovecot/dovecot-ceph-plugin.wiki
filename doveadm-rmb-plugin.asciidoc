@@ -17,16 +17,16 @@ doveadm [-Dv] [-f formatter] **rmb** command [command_options] [command_argument
 
 ## Description
 
-**doveadm rmb** is the dovecot ceph storage plugin administration utiltiy, basically it wraps the https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] commands, but also provides access to the index management of dovecot. Execute doveadm rmb for a command usage listing.
+**doveadm rmb** is the Dovecot Ceph storage plugin administration utiltiy, which basically wraps the https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] commands, but also provides access to the index management of Dovecot. Execute `doveadm rmb` for a command usage listing.
 
 ## Options
 
 -D:: Enables verbosity and debug messages.
 -f formatter:: Specifies the formatter for formatting the output. Supported formatters are:
 
-flow::: prints each line with key=value pairs
-pager::: prints each key value pair on its own line and separates records with from feed character.
-table::: prints a table header fallowed by adjusted value lines
+flow::: Prints each line with key=value pairs
+pager::: Prints each key value pair on its own line and separates records with from feed character.
+table::: Prints a table header fallowed by adjusted value lines
 
 -o setting=value:: Overrides the configuration setting from /etc/dovecot/dovecot.conf and from the userdb with the given value. In order to override multiple settings, the -o option may be specified multiple times.
 
@@ -45,16 +45,17 @@ For the possible arguments and their meaning have a look at the https://github.c
 
 ## Commands
 
-check indices:: doveadm rmb specific command, system will check if there are objects in rados which are not in the index files, and vice versa. 
+check indices:: doveadm rmb specific command, system will check if there are objects in RADOS which are not in the index files, and vice versa. 
 WARNING: This is a costly operation, because we are scanning the object storage namespace of a user.
 
 config create |show |update:: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
  
-delete oid:: Deletes the obejct with given oid from objectstore, this command will not ask for confirmation!
+delete <oid>:: Deletes the obejct with given <oid> from RADOS. 
+WARNING: This command will not ask for confirmation!
 
-ls -|key=value:: List objects in rados storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
+ls - | key=value:: List objects in RADOS storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
 
-get -|key=value:: Allows the download of objects from rados storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use doveadm backup.
+get - | key=value:: Allows the download of objects from RADOS storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use `doveadm backup`.
 
 set oid key=value:: Allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
 
@@ -65,7 +66,7 @@ lspools:: List all storage pools.
 
 mailbox delete:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
 
-rename:: Allows the renaming of a user, if namespace indirection is active.
+rename:: Allows the renaming of a user if namespace indirection is active.
 
 save_log <filename>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI#save-log-replay[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
 The `save_log` will be recorded by the rbox storage if request by configuration. It contains information RADOS object creation and manipulation. The `save_log` has three command types: save, copy and move. 
