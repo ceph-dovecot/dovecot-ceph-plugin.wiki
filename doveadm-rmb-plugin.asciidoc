@@ -48,7 +48,7 @@ For the possible arguments and their meaning have a look at the https://github.c
 check indices:: doveadm rmb specific command, system will check if there are objects in RADOS which are not in the index files, and vice versa. 
 WARNING: This is a costly operation, because we are scanning the object storage namespace of a user.
 
-config create |show |update:: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
+config create | show | update:: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
  
 delete <oid>:: Deletes the obejct with given <oid> from RADOS. 
 WARNING: This command will not ask for confirmation!
@@ -57,7 +57,7 @@ ls - | key=value:: List objects in RADOS storage. For more information have a lo
 
 get - | key=value:: Allows the download of objects from RADOS storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use `doveadm backup`.
 
-set oid key=value:: Allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
+set <oid> key=value:: Allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
 
 ls mb:: Displays the user mailboxes with some stats. 
 WARNING: This command does not use the index files, it scans the object storage.
