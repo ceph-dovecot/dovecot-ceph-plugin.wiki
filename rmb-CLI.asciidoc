@@ -114,7 +114,7 @@ Example:
  the namespace configuration object from user t to t2.  
  rmb -N t rename t2 --yes-i-really-really-mean-it
 
-=== Save log replay
+=== Save log revertion
 
 The `save_log` will be recorded by the rbox storage if request by configuration. It contains information RADOS object creation and manipulation. The `save_log` has three command types: save, copy and move. 
 
