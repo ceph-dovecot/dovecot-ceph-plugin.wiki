@@ -13,7 +13,7 @@ doveadm **rmb** - dovecot ceph plugin administration utility
 
 ## Synopsis
 
-doveadm [-Dv] [-f formatter] **rmb** command [command_options] [command_arguments]
+doveadm [-Dv] [-f formatter] *rmb* _command_ [_command_options_] [_command_arguments_]
 
 ## Description
 
