@@ -56,7 +56,7 @@ WARNING: This is a costly operation, because we are scanning the object storage 
 doveadm rmb config create | show | update -u user [-S socket_path] :: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
  
 doveadm rmb delete -u user [-S socket_path] oid:: Deletes the object with given _oid_ from RADOS. The Dovecot index data will not be updated.
-WARNING: This command will not ask for confirmation!
+CAUTION: This command will not ask for confirmation!
 
 doveadm rmb ls [-u user|-A|-F file] [-S socket_path] - | key=value:: List objects in RADOS storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
 WARNING: This command does not use the index files, it scans the object storage.
@@ -72,6 +72,7 @@ doveadm rmb lspools -u user [-S socket_path]:: List all storage pools. The user 
 WARNING: This command does not use the index files, it scans the object storage.
 
 doveadm rmb mailbox delete [-u user|-A|-F file] [-S socket_path] [-s] [-r] [-e] [-Z] mailbox ...:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
+CAUTION: This command will not ask for confirmation!
 
 doveadm rmb rename -u user [-S socket_path] new-username:: Allows the renaming of a user if namespace indirection is active. Only the RADOS namespace indirection will be changed to _new-username_. The users home directory will noch be renamed.
 
@@ -83,6 +84,8 @@ During this _command_ the recorded operations will be reverted as much as possib
 save::: Objects will be deleted
 copy::: Objects will be deleted
 move::: The rbox plugin does not change the mail object when it is moved between the user's mailboxes. It only creates a new index entry and removes the old. The *doveadm rib revert* command will restore the original index entry for the moved mail.
+
+CAUTION: This command will not ask for confirmation!
 
 ## Example
 
