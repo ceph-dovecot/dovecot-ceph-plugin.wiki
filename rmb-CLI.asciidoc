@@ -108,7 +108,7 @@ move:: The rbox plugin does not change the mail object when it is moved between 
  rmb -r /path/to/save_log --yes-i-really-really-mean-it
  
 .Delete mail objects with doveadm rmb and save_log with re-creation of moved index entries:
- doveadm rmb save_log /path/to/save_log
+ doveadm rmb revert /path/to/save_log
 
 === Getting help
 
