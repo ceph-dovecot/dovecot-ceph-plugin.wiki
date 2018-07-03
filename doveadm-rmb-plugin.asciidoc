@@ -67,7 +67,7 @@ mailbox delete:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/
 
 rename:: Allows the renaming of a user, if namespace indirection is active.
 
-save_log <filename>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
+save_log <filename>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI#save-log-replay[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
 The `save_log` will be recorded by the rbox storage if request by configuration. It contains information RADOS object creation and manipulation. The `save_log` has three command types: save, copy and move. 
 During `save_log` replay the recorded operations will be reverted as much as possible:
 
