@@ -34,7 +34,12 @@ table::: Prints a table header fallowed by adjusted value lines
 
 Command specific options:
 
--u user/mask:: Run the command only for the given user. It's also possible to use '*' and '?' wildcards (e.g. -u *@example.org). When neither the -A option, nor the -F file option, nor the -u user was specified, the command will be executed with the environment of the currently logged in user.
+-u user/mask:: Run the _command_ only for the given user. It's also possible to use '\*' and '?' wildcards (e.g. -u *@example.org). When neither the *-A* option, nor the *-F* _file_ option, nor the *-u* _user_ was specified, the _command_ will be executed with the environment of the currently logged in user.
+
+-A:: If the *-A* option is present, the _command_ will be performed for all users. Using this option in combination with system users from *userdb { driver = passwd }* is not recommended, because it contains also users with a lower UID than the one configured with the first_valid_uid setting. +
+When the SQL userdb module is used make sure that the iterate_query setting in _/etc/dovecot/dovecot-sql.conf.ext_ matches your database layout. When using the LDAP userdb module, make sure that the iterate_attrs and iterate_filter settings in _/etc/dovecot/dovecot-ldap.conf.ext_ match your LDAP schema. Otherwise *doveadm(1)* will be unable to iterate over all users.
+
+-F file:: Execute the _command_ for all the users in the _file_. This is similar to the *-A* option, but instead of getting the list of users from the userdb, they are read from the given file. The _file_ contains one username per line.
 
 -S socket_path:: The option's argument is either an absolute path to a local UNIX domain socket, or a hostname and port (hostname:port), in order to connect a remote host via a TCP socket. +
 This allows an administrator to execute https://wiki2.dovecot.org/Tools/Doveadm[doveadm] mail commands through the given socket.
@@ -45,31 +50,34 @@ For the possible arguments and their meaning have a look at the https://github.c
 
 ## Commands
 
-check indices:: doveadm rmb specific command, system will check if there are objects in RADOS which are not in the index files, and vice versa. 
+check indices [-u user|-A|-F file] [-S socket_path]:: doveadm rmb specific command, system will check if there are objects in RADOS which are not in the index files, and vice versa. 
 WARNING: This is a costly operation, because we are scanning the object storage namespace of a user.
 
-config create | show | update:: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
+doveadm rmb config create | show | update -u user [-S socket_path] :: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
  
-delete <oid>:: Deletes the obejct with given <oid> from RADOS. 
+doveadm rmb delete -u user [-S socket_path] <oid>:: Deletes the object with given <oid> from RADOS. The Dovecot index data will not be updated.
 WARNING: This command will not ask for confirmation!
 
-ls - | key=value:: List objects in RADOS storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
-
-get - | key=value:: Allows the download of objects from RADOS storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use `doveadm backup`.
-
-set <oid> key=value:: Allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
-
-ls mb:: Displays the user mailboxes with some stats. 
+doveadm rmb ls [-u user|-A|-F file] [-S socket_path] - | key=value:: List objects in RADOS storage. For more information have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
 WARNING: This command does not use the index files, it scans the object storage.
 
-lspools:: List all storage pools.
+doveadm rmb get [-u user|-A|-F file] [-S socket_path] - | key=value:: Allows the download of objects from RADOS storage to a local directory. The command will only download the objectfile (original mail) without metadata. If you need to do a backup use `doveadm backup`.
 
-mailbox delete:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
+doveadm rmb set -u user [-S socket_path] oid key=value:: Allows the update of metadata attributes. See https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation for details.
 
-rename <username>:: Allows the renaming of a user if namespace indirection is active. Only the RADOS namespace indirection will be changed. The users home directory will noch be renamed.
+doveadm rmb ls mb [-u user|-A|-F file] [-S socket_path]:: Displays the user mailboxes with some stats. 
+WARNING: This command does not use the index files, it scans the object storage.
 
-revert </path/to/save_log>:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI#save-log-replay[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
-The `save_log` will be recorded by the rbox storage if requested by configuration. It contains information RADOS object creation and manipulation. The `save_log` has three command types: save, copy and move. 
+doveadm rmb lspools -u user [-S socket_path]:: List all storage pools. The user will be ignored.
+WARNING: This command does not use the index files, it scans the object storage.
+
+doveadm rmb mailbox delete [-u user|-A|-F file] [-S socket_path] [-s] [-r] [-e] [-Z] mailbox ...:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
+
+doveadm rmb rename -u user [-S socket_path] new-username:: Allows the renaming of a user if namespace indirection is active. Only the RADOS namespace indirection will be changed. The users home directory will noch be renamed.
+
+doveadm rmb revert -u user [-S socket_path] /path/to/save_log:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI#save-log-replay[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
+The `save_log` will be recorded by the rbox storage if requested by configuration. It contains information RADOS object creation and manipulation. The `save_log` has three command types: save, copy and move. +
+The user from `-u user` will be ignored because the user information from the save_log will be used. +
 During `save_log` replay the recorded operations will be reverted as much as possible:
 
 save::: Objects will be deleted
