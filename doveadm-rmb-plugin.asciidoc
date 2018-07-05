@@ -74,7 +74,7 @@ WARNING: This command does not use the index files, it scans the object storage.
 doveadm rmb mailbox delete [-u user|-A|-F file] [-S socket_path] [-s] [-r] [-e] [-Z] mailbox ...:: This command wraps the https://wiki2.dovecot.org/Tools/Doveadm/Mailbox[doveadm mailbox] delete command. In case you are using namespace indirection this command will delete the user namespace file, if all mailboxes are empty.
 CAUTION: This command will not ask for confirmation!
 
-doveadm rmb rename -u user [-S socket_path] new-username:: Allows the renaming of a user if namespace indirection is active. Only the RADOS namespace indirection will be changed to _new-username_. The users home directory will noch be renamed.
+doveadm rmb rename -u user [-S socket_path] new-username:: Allows the renaming of a user if namespace indirection is active. Only the RADOS namespace indirection will be changed to _new-username_. The users home directory will not be renamed.
 
 doveadm rmb revert -u user [-S socket_path] save_log:: Used to clean up all objects given in save_log. For more information, have a look at https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI#save-log-replay[rmb cli] documentation and https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/RADOS-Storage-Plugin#rados_save_log[rbox configuration].
 The _save_log_ will be recorded by the rbox storage if requested by configuration. It contains information about RADOS object creation and manipulation. The _save_log_ has three command types: save, copy and move. +
