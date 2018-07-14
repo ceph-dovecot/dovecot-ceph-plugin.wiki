@@ -50,8 +50,8 @@ For the possible arguments and their meaning have a look at the https://github.c
 
 ## Commands
 
-doveadm rmb check indices [-u user|-A|-F file] [-S socket_path]:: doveadm rmb specific command, system will check if there are objects in RADOS which are not in the index files, and vice versa. 
-WARNING: This is a costly operation, because we are scanning the object storage namespace of a user.
+doveadm rmb check indices [-u user|-A|-F file] [-S socket_path] [-d]:: doveadm rmb specific command, system will check if there are objects in RADOS which are not in the index files, and vice versa. The -d option will delete all user mail objects not referenced in index files. 
+WARNING: This is a costly operation, because we are scanning the object storage namespace of a user. 
 
 doveadm rmb config create | show | update -u user [-S socket_path] :: Allows the creation of the dovecot plugin ceph configuration, for details see https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[rmb cli] documentation.
  
