@@ -83,11 +83,11 @@ During this _command_ the recorded operations will be reverted as much as possib
 
 save::: Objects will be deleted
 copy::: Objects will be deleted
-move::: The rbox plugin does not change the mail object when it is moved between the user's mailboxes. It only creates a new index entry and removes the old. The *doveadm rib revert* command will restore the original index entry for the moved mail.
+move::: The rbox plugin does not change the mail object when it is moved between the user's mailboxes. It only creates a new index entry and removes the old. The *doveadm rmb revert* command will restore the original index entry for the moved mail.
 
 CAUTION: This command will not ask for confirmation!
 
 ## Example
 
 .Delete mail objects with doveadm rmb and save_log with re-creation of moved index entries:
- doveadm rmb save_log /path/to/save_log
+ doveadm rmb revert /path/to/save_log
