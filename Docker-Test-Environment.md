@@ -1,6 +1,12 @@
 # Docker test environment
 
-see .travis.yml for details.
+To Test the plugin, we provide several docker container with pre-installed dovecot mailserver 
+The mailserver is fully configured and ready to use with the rbox-plugin. However it is not 
+recommend to use them in production. To setup a working test ceph-cluster we recommend the use
+of the ceph/daemon docker container.
+
+The dovecot docker container do not include the rbox-plugin source. To install the plugin in 
+the container follow the README instructions or see .travis.yml for details.
 
 ## docker prerequisites
 create a volume 
