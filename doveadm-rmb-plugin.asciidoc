@@ -26,7 +26,7 @@ doveadm [-Dv] [-f formatter] *rmb* _command_ [_command_options_] [_command_argum
 
 flow::: Prints each line with _key=value_ pairs
 pager::: Prints each _key: value_ pair on its own line and separates records with from feed character.
-table::: Prints a table header fallowed by adjusted value lines
+table::: Prints a table header followed by adjusted value lines
 
 -o setting=value:: Overrides the configuration setting from _/etc/dovecot/dovecot.conf_ and from the userdb with the given value. In order to override multiple settings, the -o option may be specified multiple times.
 

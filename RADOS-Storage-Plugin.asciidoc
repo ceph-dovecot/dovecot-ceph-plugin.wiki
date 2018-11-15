@@ -21,7 +21,7 @@ The mail objects and CephFS should be placed in different RADOS pools. The mail 
 
 == RADOS Mail Object Format
 
-A mail is immutable regarding its RFC5322 content and some attributes know at the time of saving. The RFC5322 content is written as RADOS object data without any modifications. The immutable attributes Dovecot is using, are stored as RADOS XATTR. Their values are stored in string representation. Right now, the following attributes are stored with the objects
+A mail is immutable regarding its RFC5322 content and some attributes known at the time of saving. The RFC5322 content is written as RADOS object data without any modifications. The immutable attributes Dovecot is using, are stored as RADOS XATTR. Their values are stored in string representation. Right now, the following attributes are stored with the objects
 
 I:: rbox format version, _string_, currently "0.1"
 G:: Mail GUID, _UUID_ stored as hex string
@@ -84,7 +84,7 @@ The restore process works in the following way.
 
 == File System Layout
 
-The file system layout of rbox is quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Wihtout any special configuration the layout is as follows:
+The file system layout of rbox is quite similar to https://wiki.dovecot.org/MailboxFormat/dbox[dbox]. Without any special configuration the layout is as follows:
 
 `<mail location root>/mailboxes/INBOX/rbox-Mails/dovecot.index*`:: Index files for INBOX
 `<mail location root>/mailboxes/foo/rbox-Mails/dovecot.index*`:: Index files for mailbox "foo"
@@ -110,7 +110,7 @@ To load the plugin, add _storage_rbox_ to the list of mail plugins to be loaded.
 
  mail_plugins = $mail_plugins storage_rbox
 
-To enable or disable the plugin per user, you can make your userdb return mail_plugins as an extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
+To enable or disable the plugin per user, userdb return mail_plugins can be created as extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
 
 ==== mail_location
 Add the plugin to `10-mail.conf` as _mail_location_. The name of the mailbox format is `rbox`. See http://wiki.dovecot.org/MailLocation[Mail location] for details.

@@ -9,26 +9,26 @@ ifdef::env-github[]
 endif::[]
 
 == Overview
-The Dovecot dictionaries are a good candidate to be implemented using the Ceph omap key/value store. They are a building block to enable a Dovecot, which runs exclusively on Ceph.
+The Dovecot dictionaries are a good candidate to be implemented using the Ceph omap key/value store. They are a building block to enable a Dovecot which runs exclusively on Ceph.
 
 Dovecot uses two namespaces for dictionary keys. 
 
 `public`:: These are shared entries. These keys will be stored in a RADOS object named _<oid>_. <public> will be used as omap key as given.
 `username+<user_suffix>`:: These are private entries for a user. These keys will be stored in a RADOS object named _<oid>_. <username+user_suffix> will be used as omap key as given.:
 
-The dictionary plugin also supports namespace indirection, like it is described in RADOS Storage Plugin chapter Namespace Usage.
+The dictionary plugin also supports namespace indirection, as described in the RADOS Storage Plugin chapter Namespace Usage.
 
 == Configuration
 
 === Dovecot
-To load the plugin, add _dict_rados_ to the list of mail plugins to be loaded. There are several ways to do this. Add for example the plugin in `10-mail.conf` to _mail_plugins_.
+To load the plugin, add _dict_rados_ to the list of mail plugins to be loaded. There are several ways to do this. Add, for example, the plugin in `10-mail.conf` to _mail_plugins_.
 
     mail_plugins = $mail_plugins dict_rados
 
 To enable or disable the plugin per user, you can make your userdb return mail_plugins as an extra field. See https://wiki.dovecot.org/UserDatabase/ExtraFields[UserDatabase/ExtraFields] for examples.
 
 The name of the dict driver is `rados`.
-Add the plugin for example to `10-mail.conf` as _mail\_attribute\_dict_.
+Add the plugin, for example, to `10-mail.conf` as _mail\_attribute\_dict_.
 See http://wiki.dovecot.org/Dictionary[Dovecot Dictionaries] for details.
 
     mail_attribute_dict = rados:oid=metadata:pool=mail_dictionary:dict_cluster_name=ceph:dict_user_name=client.admin:dict_cfg_object_name=rbox_cfg
@@ -57,7 +57,7 @@ The plugin uses the default way for Ceph configuration described in http://docs.
 
 The test directory src/tests contains a test application for the dictionary plugin (_it_test_dict_rados_). It uses https://github.com/google/googletest[Google Test], Google's C++ test framework.
 
-The test needs a running Ceph cluster. You can run the Ceph cluster locally without _cephx_, that has for example been created using _vstart.sh_ as decribed in http://docs.ceph.com/docs/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
+The test needs a running Ceph cluster. The Ceph cluster can be run locally without _cephx_ that was created, for example, using _vstart.sh_ as decribed in http://docs.ceph.com/docs/master/dev/quick_guide/[Developer Guide (quick)] or https://github.com/ceph/ceph/blob/master/README.md[ceph/README.md].
 
     ../src/vstart.sh -X -n -l
 
