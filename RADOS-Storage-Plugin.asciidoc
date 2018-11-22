@@ -188,8 +188,10 @@ mailbox delete command can be used.
 
 ==== rbox_ceph_aio_wait_for_safe_and_cb
 There are two possible methods available to wait for rados aio write operations to finish. 
- - aio_wait_for_complete : Block until an operation completes, this means it is in memory on all replicas.
- - aio_wait_for_safe_and_cb: Block until an operation is safe, this means it is on stable storage on all replicas.
+
+   * aio_wait_for_complete : Block until an operation completes, this means it is in memory on all replicas.
+   * aio_wait_for_safe_and_cb: Block until an operation is safe, this means it is on stable storage on all replicas.
+
 The following setting, sets the method. The default is aio_wait_for_complete.
 
   rbox_ceph_aio_wait_for_safe_and_cb=false|true
