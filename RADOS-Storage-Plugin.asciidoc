@@ -196,6 +196,16 @@ The following setting sets the method. The default is aio_wait_for_complete.
 
   rbox_ceph_aio_wait_for_safe_and_cb=false|true
 
+==== rbox_ceph_write_chunks
+
+There exist two implemented ways how to write email data to ceph. First method will load all mail data into librados::bufferlist and splits the buffer based on the maximum write_operation_object size defined by ceph. In This case the write operation will be triggered in the rbox_save_finish lifecycle method. This is the default behavior.
+
+The second method will use the chunks provided by dovecot and creates a seperate write operation for each chunk in the lifecycle method rbox_write_continue. If you want to enable this method set the following setting to true.
+
+The following setting sets the method. The default is false.
+
+  rbox_ceph_write_chunks=false|true
+
 ==== Example
 All this can be configured in the plugin section in `90-plugin.conf`:
 
@@ -209,6 +219,7 @@ plugin {
   rados_save_log = /var/mail/rbox/save_file.log
   rados_check_empty_mailboxes= false
   rbox_ceph_aio_wait_for_safe_and_cb=false
+  rbox_ceph_write_chunks=false
 }
 ----
 
