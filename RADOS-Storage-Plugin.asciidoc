@@ -206,6 +206,15 @@ The following setting sets the method. The default is false.
 
   rbox_ceph_write_chunks=false|true
 
+==== rbox_ceph_client_x
+
+It is possible to pass in custom ceph client configuration using the prefix rbox_ceph_client_<client_cfg_value> to modify the ceph connection.
+
+The following setting sets the config. The default is client config in ceph.conf (or http://docs.ceph.com/docs/mimic/cephfs/client-config-ref/[ceph client config reference])
+
+  e.g. rbox_ceph_client_client_cache_mid=0.75
+  
+
 ==== Example
 All this can be configured in the plugin section in `90-plugin.conf`:
 
