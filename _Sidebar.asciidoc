@@ -4,3 +4,4 @@
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/rmb-CLI[RMB CLI]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/doveadm-rmb-plugin[doveadm rmb plugin]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/docker-test-environment[Docker test environment]
+* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/Maintenance[Maintenance]
