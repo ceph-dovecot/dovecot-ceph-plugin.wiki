@@ -9,3 +9,8 @@ As this requires a ceph namespace scan, this command can be slow. So you better 
 
 If you loose your mailbox index, you have the option to create a new index file and reassign the ceph objects by changing the 
 objects xattribute 'M' to the new mailbox guid. 
+via the RMB cli: 
+
+rmb -N <namespace> set M 00109203d4d61f5a0c7600009c60bf7 U 1
+
+
