@@ -11,7 +11,7 @@ If you loose your mailbox index, you have the option to create a new index file 
 objects xattribute 'M' to the new mailbox guid. 
 via the RMB cli: 
 
-rmb -N <namespace> set M <old mailbox guid> U <new mailbox guid>
+rmb -N user_namespace set M old_mailbox_guid U new_mailbox_guid
 
 note:
 
