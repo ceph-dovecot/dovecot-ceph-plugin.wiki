@@ -13,4 +13,9 @@ via the RMB cli:
 
 rmb -N <namespace> set M <old mailbox guid> U <new mailbox guid>
 
+note:
+
+Out of performance reasons, the ceph namespace is only queried once. If you have unassigned objects in the ceph namespace, manually check all doveadm index files after repair for this mail guid, before you manually modify xattribute 'M'.
+
+
 
