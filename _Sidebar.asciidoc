@@ -5,4 +5,4 @@
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/doveadm-rmb-plugin[doveadm rmb plugin]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/docker-test-environment[Docker test environment]
 * https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/Maintenance[Maintenance]
-* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/telekom-poc[Deutsche Telekom POC Report]
+* https://github.com/ceph-dovecot/dovecot-ceph-plugin/wiki/Deutsche-Telekom-PoC-Report[Deutsche Telekom POC Report]
